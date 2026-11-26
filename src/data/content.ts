@@ -192,7 +192,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'on-premise-to-saas',
-    area: 'Platform, at 1E',
+    area: 'Platform, at 1E and TeamViewer',
     title: 'On-premise to SaaS, then one cohesive platform',
     summary:
       'Front-end platform work.',
