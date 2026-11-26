@@ -21,7 +21,7 @@ export const profile: Profile = {
   github: 'https://github.com/thisnamespace',
   siteUrl: 'https://thisnamespace.com',
   headline: 'Fast, clear products. AI adopted on purpose.',
-  lead: 'I lead software teams, and I care most about the front end: great user experiences and performance, on web and mobile. I am also the person who gets AI into how those teams design, build and ship, and who measures whether it paid off.',
+  lead: 'I lead software teams. I care most about the front end: great user experiences and performance, on web and mobile. I also get AI into how those teams design, build and ship, and measure whether it paid off.',
 };
 
 export const loopIntro = {
