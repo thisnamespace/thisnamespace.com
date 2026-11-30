@@ -15,6 +15,12 @@ updates:
       # stops with an error under it. Remove this once it does.
       - dependency-name: typescript
         update-types: ['version-update:semver-major']
+      # eslint-plugin-react 7.37.5 supports ESLint up to 9, and `bun run lint`
+      # stops with an error under ESLint 10. Remove these once it supports 10.
+      - dependency-name: eslint
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@eslint/js'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     assignees: [thisnamespace]
