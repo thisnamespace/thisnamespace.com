@@ -57,15 +57,23 @@ const Shortcuts = ({ title, toggleLabel, keys }: ShortcutsProps) => {
   // Starts on, the same as the pre-built HTML, then picks up the saved choice once mounted.
   const [enabled, setEnabled] = useState(true);
   const [ready, setReady] = useState(false);
+  // The key handler reads this at the moment a key is pressed. Under Preact the handler is only
+  // replaced a frame after a re-render, so a key pressed straight after switching off would
+  // otherwise still see the shortcuts as on.
+  const enabledRef = useRef(true);
 
   useEffect(() => {
     // Reading storage has to wait for the browser; the pre-built HTML cannot know the saved choice.
+    const saved = readEnabled();
+    enabledRef.current = saved;
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setEnabled(readEnabled());
+    setEnabled(saved);
     setReady(true);
   }, []);
 
   const handleToggle = (next: boolean) => {
+    enabledRef.current = next;
+    document.body.dataset.shortcuts = next ? 'on' : 'off';
     setEnabled(next);
     try {
       localStorage.setItem(STORAGE_KEY, next ? 'on' : 'off');
@@ -86,7 +94,13 @@ const Shortcuts = ({ title, toggleLabel, keys }: ShortcutsProps) => {
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (!enabled || event.metaKey || event.ctrlKey || event.altKey || isTyping(event.target)) {
+      if (
+        !enabledRef.current ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        isTyping(event.target)
+      ) {
         return;
       }
       if (event.key === '?') {
@@ -107,13 +121,18 @@ const Shortcuts = ({ title, toggleLabel, keys }: ShortcutsProps) => {
 
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener(OPEN_SHORTCUTS_EVENT, open);
-    // Lets tests (and anyone debugging) see when the shortcuts are listening.
-    document.body.dataset.shortcuts = enabled ? 'on' : 'off';
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener(OPEN_SHORTCUTS_EVENT, open);
     };
-  }, [enabled, keys, ready, setThemePreference]);
+  }, [keys, ready, setThemePreference]);
+
+  useEffect(() => {
+    // Lets tests (and anyone debugging) see when the shortcuts are listening.
+    if (ready) {
+      document.body.dataset.shortcuts = enabled ? 'on' : 'off';
+    }
+  }, [enabled, ready]);
 
   return (
     <dialog ref={dialogRef} className="shortcuts" aria-labelledby={titleId}>

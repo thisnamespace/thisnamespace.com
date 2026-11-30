@@ -278,6 +278,23 @@ test.describe('Keyboard shortcuts', () => {
     await page.keyboard.press('2');
     await expect(page).not.toHaveURL(/#journey$/);
   });
+
+  test('a key pressed straight after switching the shortcuts off does nothing', async ({
+    page,
+  }) => {
+    await openWithShortcuts(page);
+    await page.keyboard.press('?');
+    await expect(page.getByRole('dialog', { name: 'Keyboard shortcuts' })).toBeVisible();
+
+    // Switch off and press 4 in the same moment, before the page has re-rendered.
+    await page.evaluate(() => {
+      document.querySelector<HTMLInputElement>('.shortcuts__toggle input')!.click();
+      document.body.dispatchEvent(new KeyboardEvent('keydown', { key: '4', bubbles: true }));
+    });
+    await page.waitForTimeout(300);
+    await expect(page).not.toHaveURL(/#contact$/);
+    await expect(page.locator('body')).toHaveAttribute('data-shortcuts', 'off');
+  });
 });
 
 test.describe('Pre-built HTML', () => {
