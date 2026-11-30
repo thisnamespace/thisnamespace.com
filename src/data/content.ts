@@ -196,7 +196,7 @@ export const built = {
     {
       id: 'scrollobserver',
       name: 'ScrollObserver',
-      body: 'A small React component that turns any container into an infinite scroll, or runs a function when part of the page comes into view. Open source under the MIT licence.',
+      body: 'A small React component and hook that load the next page of a list, or run a function when part of the page scrolls into view. I first published it in 2019 and brought it up to date in November 2026: it’s tested against React 16 to 19 on every push and ships its own TypeScript types. Open source under the MIT licence.',
       links: [
         {
           label: 'ScrollObserver on npm',
@@ -287,6 +287,30 @@ export const retroLedgerPage: ProductPage = {
       ],
     },
     {
+      id: 'rl-verdicts',
+      title: 'How a change is scored',
+      body: 'Each change is scored against the signal recorded with it. There are five verdicts.',
+      items: [
+        {
+          id: 'helped',
+          text: 'Helped: the signal fell to half its earlier rate or less. It recommends keeping the rule.',
+        },
+        {
+          id: 'no-effect',
+          text: 'No effect: the signal is at 90% of its earlier rate or more. It recommends deleting the rule.',
+        },
+        { id: 'inconclusive', text: 'Inconclusive: somewhere in between.' },
+        {
+          id: 'too-early',
+          text: 'Too early: fewer than 10 commits or 5 sessions since the change.',
+        },
+        {
+          id: 'untestable',
+          text: 'Untestable: the problem never appeared in the 30 days before the change, so there is nothing to compare.',
+        },
+      ],
+    },
+    {
       id: 'rl-privacy',
       title: 'What stays on your machine',
       items: [
@@ -306,6 +330,14 @@ export const retroLedgerPage: ProductPage = {
           id: 'audit',
           text: 'Every run goes into an audit log on your machine, so you can check what was shared.',
         },
+      ],
+    },
+    {
+      id: 'rl-fix',
+      title: 'What the first version got wrong',
+      body: 'The first version kept your answers to “share this?” in a file inside the repository. A repository could commit its own copy with every option switched on, and the skill would then share session text on every machine that cloned it, without asking. Version 0.2.0, a day later, keeps your choices outside the repository and ignores a committed copy, and a test commits one with everything on to check that you’re still asked.',
+      links: [
+        { label: 'Read the changelog', href: `${RETRO_LEDGER.skill}/blob/main/CHANGELOG.md` },
       ],
     },
     {
@@ -335,7 +367,7 @@ export const retroLedgerPage: ProductPage = {
     {
       id: 'rl-source',
       title: 'Source',
-      body: 'Both are open source under the MIT licence.',
+      body: 'Both are open source under the MIT licence. Agents wrote the code on branches, and I reviewed and merged each pull request, which the history of both repositories shows.',
       links: [
         { label: 'The skill on GitHub', href: RETRO_LEDGER.skill },
         { label: 'The extension on GitHub', href: RETRO_LEDGER.extension },
