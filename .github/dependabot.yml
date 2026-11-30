@@ -2,6 +2,7 @@ version: 2
 updates:
   - package-ecosystem: bun
     directory: /
+    assignees: [thisnamespace]
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
@@ -11,5 +12,6 @@ updates:
         dependency-type: development
   - package-ecosystem: github-actions
     directory: /
+    assignees: [thisnamespace]
     schedule:
       interval: monthly
