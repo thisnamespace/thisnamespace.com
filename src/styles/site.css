@@ -661,9 +661,10 @@ dl {
   box-shadow: 0 0 0 4px rgb(242 178 76 / 28%);
 }
 
+/* 0.7 keeps the dimmed descriptions at 5.7:1 on the panel; 0.55 gave 4.1:1, under the 4.5:1 minimum. */
 .loop.has-active .loop__stage:not(.is-active),
 .loop.has-active .loop__closing {
-  opacity: 0.55;
+  opacity: 0.7;
 }
 
 .loop__toggle {
@@ -1179,7 +1180,9 @@ dl {
   cursor: pointer;
 }
 
-@media (max-width: 56.24rem) {
+/* Hidden on touch-only devices, which have no keys to press. It goes by the device and not
+   the width, so a desktop zoomed to 400% keeps the button. */
+@media (hover: none) and (pointer: coarse) {
   .shortcuts-link {
     display: none;
   }
@@ -1215,8 +1218,15 @@ dl {
   letter-spacing: -0.015em;
 }
 
+/* Switched off: struck through and in the softer ink, which still clears 4.5:1. Fading the
+   list to half opacity dropped it to 3.2:1. */
 .shortcuts__list.is-off {
-  opacity: 0.5;
+  color: var(--ink-soft);
+}
+
+.shortcuts__list.is-off kbd {
+  border-style: dashed;
+  text-decoration: line-through;
 }
 
 .shortcuts__row {

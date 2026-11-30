@@ -1,5 +1,5 @@
 import Logo from '../Logo';
-import { profile } from '../../data/content';
+import { built, profile } from '../../data/content';
 import { OPEN_SHORTCUTS_EVENT } from '../Shortcuts';
 
 const Footer = () => (
@@ -9,6 +9,14 @@ const Footer = () => (
       <p className="soft site-footer__sign">
         <Logo className="site-footer__mark" />© {__BUILD_YEAR__} {profile.name}
       </p>
+      {/* On every page, so each project page can be reached from any other (WCAG 2.4.5). */}
+      <nav aria-label="Projects" data-testid="footer-projects">
+        {built.items.map((item) => (
+          <a key={item.id} href={item.page}>
+            {item.name}
+          </a>
+        ))}
+      </nav>
       <nav aria-label="Elsewhere">
         <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
           LinkedIn
