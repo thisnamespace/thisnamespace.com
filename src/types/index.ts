@@ -46,6 +46,34 @@ export interface BuiltItem {
   name: string;
   body: string;
   links: { label: string; href: string }[];
+  /** Path of a page about it on this site, such as /retro-ledger. */
+  page?: string;
+}
+
+/** A link out from a product page. */
+export interface ProductLink {
+  label: string;
+  href: string;
+}
+
+/** One part of a product page: a heading, then a paragraph, a list or links. */
+export interface ProductSection {
+  id: string;
+  title: string;
+  body?: string;
+  ordered?: boolean;
+  items?: { id: string; text: string; links?: ProductLink[] }[];
+  links?: ProductLink[];
+}
+
+/** A page about one of Michael's projects. */
+export interface ProductPage {
+  path: string;
+  title: string;
+  metaTitle: string;
+  description: string;
+  lead: string;
+  sections: ProductSection[];
 }
 
 /** A group of places, such as countries worked in. */

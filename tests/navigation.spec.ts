@@ -112,7 +112,7 @@ test.describe('Responsive layout', () => {
     test(`no horizontal scrolling on ${viewport.name}`, async ({ page }) => {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
 
-      for (const path of ['/', '/no-such-page']) {
+      for (const path of ['/', '/retro-ledger', '/no-such-page']) {
         await page.goto(path);
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth
@@ -327,7 +327,7 @@ test.describe('Living headline', () => {
 });
 
 test.describe('Clean start', () => {
-  for (const path of ['/', '/no-such-page']) {
+  for (const path of ['/', '/retro-ledger', '/no-such-page']) {
     test(`${path} loads without script errors or hydration warnings`, async ({ page }) => {
       const problems: string[] = [];
       page.on('pageerror', (error) => problems.push(error.message));
@@ -360,10 +360,73 @@ test.describe('Things I have built', () => {
       'href',
       'https://open-vsx.org/extension/thisnamespace/retro-ledger'
     );
-    for (const link of await list.getByRole('link').all()) {
+    for (const link of await list.locator('a[href^="https://"]').all()) {
       await expect(link).toHaveAttribute('target', '_blank');
       await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
     }
+  });
+});
+
+test.describe('Retro Ledger page', () => {
+  test('is pre-built with its own title, address and description', async ({ page }) => {
+    const response = await page.goto('/retro-ledger');
+    const html = (await response?.text()) ?? '';
+    test.skip(
+      !html.includes('data-page="retro-ledger"'),
+      'Only the production build is pre-built.'
+    );
+
+    expect(response?.status()).toBe(200);
+    await expect(page).toHaveTitle(/^Retro Ledger: /);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://thisnamespace.com/retro-ledger'
+    );
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+      'content',
+      'https://thisnamespace.com/retro-ledger'
+    );
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      'content',
+      /^Retro Ledger /
+    );
+    // The home page's structured data describes Michael's profile, not this page.
+    await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
+  });
+
+  test('says to install the skill before the extension, and links to both stores', async ({
+    page,
+  }) => {
+    await page.goto('/retro-ledger');
+
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Retro Ledger');
+    const steps = page.getByTestId('rl-install-list').getByRole('listitem');
+    await expect(steps).toHaveCount(3);
+    // The steps are numbered, because the order matters.
+    await expect(page.getByTestId('rl-install-list')).toHaveCSS('list-style-type', 'decimal');
+    await expect(steps.nth(0)).toContainText('Install the skill');
+    await expect(steps.nth(1)).toContainText('needs the skill first');
+    await expect(
+      steps.nth(1).getByRole('link', { name: 'Retro Ledger on Open VSX' })
+    ).toHaveAttribute('href', 'https://open-vsx.org/extension/thisnamespace/retro-ledger');
+    await expect(
+      steps.nth(1).getByRole('link', { name: 'Retro Ledger for VS Code' })
+    ).toHaveAttribute('href', /itemName=thisnamespace\.retro-ledger$/);
+    for (const link of await page.locator('main a[href^="https://"]').all()) {
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    }
+  });
+
+  test('is reached from its entry under "Things I’ve built"', async ({ page }) => {
+    await page.goto('/');
+
+    await page
+      .getByTestId('built-list')
+      .getByRole('link', { name: 'Retro Ledger', exact: true })
+      .click();
+    await expect(page).toHaveURL(/\/retro-ledger$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Retro Ledger');
   });
 });
 
@@ -428,6 +491,9 @@ test.describe('Security headers', () => {
     expect(headers['x-content-type-options']).toBe('nosniff');
     expect(headers['x-frame-options']).toBe('DENY');
     expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
+
+    const product = await page.goto('/retro-ledger');
+    expect(product?.headers()['content-security-policy']).toBe(policy);
   });
 
   test('the server config is not readable from outside', async ({ request }) => {

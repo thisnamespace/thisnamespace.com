@@ -16,7 +16,7 @@ const Built = ({ title, items }: BuiltProps) => (
       <ul className="built__list reveal-list" data-testid="built-list">
         {items.map((item, index) => (
           <li key={item.id} style={{ '--i': index } as CSSProperties}>
-            <h3>{item.name}</h3>
+            <h3>{item.page ? <a href={item.page}>{item.name}</a> : item.name}</h3>
             <p>{item.body}</p>
             <div className="built__links">
               {item.links.map((link) => (

@@ -1286,6 +1286,49 @@ kbd {
   margin-top: 2rem;
 }
 
+/* A page about one project: the plain page, with sections and lists. */
+.product-page .product-page__lead {
+  max-width: 36em;
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+
+.product-page__section {
+  margin-top: clamp(2.5rem, 6vw, 3.5rem);
+}
+
+.product-page__section h2 {
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.product-page__list {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 36em;
+  margin-top: 1.25rem;
+  padding-left: 1.5rem;
+  /* The site resets lists to unmarked. Here the numbers matter: the skill goes in first. */
+  list-style: disc;
+}
+
+ol.product-page__list {
+  list-style: decimal;
+}
+
+.product-page__list li::marker {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.product-page__list p,
+.product-page .product-page__list li > p {
+  margin-top: 0;
+}
+
 /* ---------- Motion ---------- */
 
 @media (prefers-reduced-motion: no-preference) {

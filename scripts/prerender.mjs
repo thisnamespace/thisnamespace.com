@@ -1,8 +1,9 @@
 /* global console */
-// Turns the two pages into HTML files after `vite build`, and writes the web server's config.
-//   dist/index.html    the home page
-//   dist/404.html      served by `serve` for any address that does not exist
-//   serve.build.json   serve.config.json plus a Content-Security-Policy made for this build
+// Turns the pages into HTML files after `vite build`, and writes the web server's config.
+//   dist/index.html          the home page
+//   dist/retro-ledger.html   /retro-ledger, the homepage of the Retro Ledger extension's listings
+//   dist/404.html            served by `serve` for any address that does not exist
+//   serve.build.json         serve.config.json plus a Content-Security-Policy made for this build
 import { createHash } from 'node:crypto';
 import { readFile, writeFile, rm } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
@@ -12,7 +13,7 @@ const root = path.resolve(import.meta.dirname, '..');
 const dist = path.join(root, 'dist');
 const serverEntry = path.join(root, 'dist-ssr', 'entry-server.js');
 
-const { render, preloadFonts } = await import(pathToFileURL(serverEntry).href);
+const { render, preloadFonts, pageMeta } = await import(pathToFileURL(serverEntry).href);
 const template = await readFile(path.join(dist, 'index.html'), 'utf8');
 
 const EMPTY_ROOT = '<div id="root"></div>';
@@ -33,13 +34,36 @@ const preloads = preloadFonts
   .map((href) => `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin />`)
   .join('\n    ');
 
-const build = (page, { title, noindex = false } = {}) => {
+// The template's title, description and address are the home page's.
+const SITE = 'https://thisnamespace.com/';
+const homeTitle = template.match(/<title>(.*?)<\/title>/s)[1];
+const homeDescription = template.match(/<meta name="description" content="([^"]*)"/)[1];
+const attribute = (text) =>
+  text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+const build = (page, { title, description, path: pagePath, noindex = false } = {}) => {
   let html = template
     .replace(stylesheetTag[0], () => inlineStyles)
     .replace(EMPTY_ROOT, () => `<div id="root" data-page="${page}">${render(page)}</div>`)
     .replace('</title>', `</title>\n    ${preloads}`);
   if (title) {
-    html = html.replace(/<title>.*?<\/title>/s, `<title>${title}</title>`);
+    html = html.replace(/<title>.*?<\/title>/s, `<title>${attribute(title)}</title>`);
+  }
+  if (pagePath) {
+    // Its own title, description and address in the meta tags, and none of the home
+    // page's structured data, which describes Michael's profile page.
+    html = html
+      .replaceAll(`content="${homeTitle}"`, `content="${attribute(title)}"`)
+      .replaceAll(`content="${homeDescription}"`, `content="${attribute(description)}"`)
+      .replace(
+        `<link rel="canonical" href="${SITE}"`,
+        `<link rel="canonical" href="${SITE}${pagePath.slice(1)}"`
+      )
+      .replaceAll(`content="${SITE}"`, `content="${SITE}${pagePath.slice(1)}"`)
+      .replace(
+        /\s*<!-- Structured Data \(JSON-LD\) -->\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+        ''
+      );
   }
   if (noindex) {
     html = html.replace('content="index, follow"', 'content="noindex"');
@@ -49,6 +73,7 @@ const build = (page, { title, noindex = false } = {}) => {
 
 const pages = {
   'index.html': build('home'),
+  'retro-ledger.html': build('retro-ledger', pageMeta['retro-ledger']),
   '404.html': build('not-found', { title: 'Page not found | Michael Day', noindex: true }),
 };
 for (const [file, html] of Object.entries(pages)) {
@@ -91,4 +116,8 @@ if (!everyResponse) {
 everyResponse.headers.push({ key: 'Content-Security-Policy', value: contentSecurityPolicy });
 await writeFile(path.join(root, 'serve.build.json'), `${JSON.stringify(serveConfig, null, 2)}\n`);
 
-console.log('Pre-built dist/index.html and dist/404.html, and wrote serve.build.json');
+console.log(
+  `Pre-built ${Object.keys(pages)
+    .map((file) => `dist/${file}`)
+    .join(', ')}, and wrote serve.build.json`
+);

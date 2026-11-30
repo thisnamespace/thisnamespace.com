@@ -1,5 +1,6 @@
 import type {
   BuiltItem,
+  ProductPage,
   ExperienceEntry,
   Interest,
   LoopStage,
@@ -221,6 +222,7 @@ export const built = {
     {
       id: 'retro-ledger',
       name: 'Retro Ledger',
+      page: '/retro-ledger',
       body: 'A retro skill for coding agents that keeps score. It looks through past sessions and git history, suggests up to three changes to the agent’s instructions, then checks two weeks later whether each one helped. Rules that changed nothing get deleted. It runs on your machine and shares nothing with the agent until you say yes.',
       links: [
         {
@@ -238,6 +240,108 @@ export const built = {
       ],
     },
   ] satisfies BuiltItem[],
+};
+
+const RETRO_LEDGER = {
+  skill: 'https://github.com/thisnamespace/retro-ledger',
+  extension: 'https://github.com/thisnamespace/retro-ledger-vscode',
+  marketplace: 'https://marketplace.visualstudio.com/items?itemName=thisnamespace.retro-ledger',
+  openVsx: 'https://open-vsx.org/extension/thisnamespace/retro-ledger',
+};
+
+/** The page at /retro-ledger. The extension's store listings link here as its homepage. */
+export const retroLedgerPage: ProductPage = {
+  path: '/retro-ledger',
+  title: 'Retro Ledger',
+  metaTitle: 'Retro Ledger: a retro skill for coding agents that keeps score | Michael Day',
+  description:
+    'Retro Ledger reviews your coding agent’s sessions and git history, suggests changes to its instructions, and checks later whether each one helped. It runs on your machine and shares nothing until you say yes.',
+  lead: 'A retro skill for coding agents that keeps score. It looks through your recent sessions and git history, suggests up to three changes to the agent’s instructions, and checks two weeks later whether each one helped. Rules that made no difference get deleted.',
+  sections: [
+    {
+      id: 'rl-why',
+      title: 'Why I built it',
+      body: 'Instruction files for coding agents grow with every retro, and nothing checks whether the last rule did anything. I wanted each new rule to come with a count that could show it was wrong.',
+    },
+    {
+      id: 'rl-how',
+      title: 'How it works',
+      ordered: true,
+      items: [
+        {
+          id: 'read',
+          text: 'It reads your git history, plus the session history of Claude Code and GitHub Copilot Chat if it finds them on your machine. If you have deja installed and switch it on, it can read many more tools.',
+        },
+        {
+          id: 'propose',
+          text: 'Each proposal comes with its evidence and a signal it can count, such as how many commits fix a typo.',
+        },
+        {
+          id: 'record',
+          text: 'You approve or turn down each one. Both go into a ledger in your repository, so the next retro knows what you decided and why.',
+        },
+        {
+          id: 'score',
+          text: 'When a change is due, it compares the count before and after, and recommends keeping the rule or deleting it.',
+        },
+      ],
+    },
+    {
+      id: 'rl-privacy',
+      title: 'What stays on your machine',
+      items: [
+        {
+          id: 'network',
+          text: 'The scripts make no network connections. They run git log, and deja only if you switch it on.',
+        },
+        {
+          id: 'counts',
+          text: 'Your agent sees counts, not what you typed. It asks once whether to share more, and says roughly how many tokens each option costs.',
+        },
+        {
+          id: 'choices',
+          text: 'Your choices are kept on your machine, outside the repository, so a repository you clone can’t make them for you.',
+        },
+        {
+          id: 'audit',
+          text: 'Every run goes into an audit log on your machine, so you can check what was shared.',
+        },
+      ],
+    },
+    {
+      id: 'rl-install',
+      title: 'Install',
+      ordered: true,
+      items: [
+        {
+          id: 'skill',
+          text: 'Install the skill in your coding agent. Its README has the steps.',
+          links: [{ label: 'Install the skill', href: `${RETRO_LEDGER.skill}#install` }],
+        },
+        {
+          id: 'extension',
+          text: 'If you use VS Code, Cursor or another editor built on VS Code, add the extension. It shows the ledger in a side panel: what’s due for review, each rule’s last verdict, and the audit log. It only reads what the skill writes, so it needs the skill first.',
+          links: [
+            { label: 'Retro Ledger for VS Code', href: RETRO_LEDGER.marketplace },
+            { label: 'Retro Ledger on Open VSX', href: RETRO_LEDGER.openVsx },
+          ],
+        },
+        {
+          id: 'run',
+          text: 'Ask your agent for a retro.',
+        },
+      ],
+    },
+    {
+      id: 'rl-source',
+      title: 'Source',
+      body: 'Both are open source under the MIT licence.',
+      links: [
+        { label: 'The skill on GitHub', href: RETRO_LEDGER.skill },
+        { label: 'The extension on GitHub', href: RETRO_LEDGER.extension },
+      ],
+    },
+  ],
 };
 
 export const away: { title: string; body: string; places: PlaceGroup[]; photo?: Photo } = {

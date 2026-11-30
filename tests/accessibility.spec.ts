@@ -3,6 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 const PAGES = [
   { name: 'home page', path: '/' },
+  { name: 'Retro Ledger page', path: '/retro-ledger' },
   { name: 'not-found page', path: '/no-such-page' },
 ];
 
