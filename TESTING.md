@@ -35,7 +35,7 @@ This project includes comprehensive testing at **three levels**: Unit → Compon
 - **Coverage**:
   - Navigation and routing
   - Theme switching (light/dark/system)
-  - Accessibility (WCAG compliance via @axe-core/playwright)
+  - Accessibility (axe-core's WCAG 2.0, 2.1 and 2.2 rules at A and AA, via @axe-core/playwright)
   - Visual regression testing
 
 ## Running Tests
@@ -193,7 +193,9 @@ ErrorBoundary.tsx  |   81.81 |    71.42 |      80 |  81.81
 ### E2E Test Suites
 
 1. **Accessibility Tests** (`tests/accessibility.spec.ts`)
-   - WCAG compliance scanning
+   - axe-core scans against WCAG 2.0, 2.1 and 2.2 at A and AA, in light and dark
+   - Contrast of the dimmed loop stages, which axe cannot measure
+   - Project links in the footer of every page
    - Heading hierarchy
    - Skip links
    - Alt text
