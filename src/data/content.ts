@@ -196,6 +196,7 @@ export const built = {
     {
       id: 'scrollobserver',
       name: 'ScrollObserver',
+      page: '/scrollobserver',
       body: 'A small React component and hook that load the next page of a list, or run a function when part of the page scrolls into view. I first published it in 2019 and brought it up to date in November 2026: it’s tested against React 16 to 19 on every push and ships its own TypeScript types. Open source under the MIT licence.',
       links: [
         {
@@ -211,6 +212,7 @@ export const built = {
     {
       id: 'humanise',
       name: 'Humanise',
+      page: '/humanise',
       body: 'A skill that gets AI agents to write plainly and specifically, the way a person would. I use it on this site’s own copy and on its commit messages.',
       links: [
         {
@@ -375,6 +377,190 @@ export const retroLedgerPage: ProductPage = {
     },
   ],
 };
+
+const HUMANISE = 'https://github.com/thisnamespace/humanise';
+
+/** The page at /humanise. */
+export const humanisePage: ProductPage = {
+  path: '/humanise',
+  title: 'Humanise',
+  metaTitle: 'Humanise: a skill that gets coding agents to write plainly | Michael Day',
+  description:
+    'Humanise is a skill for coding agents. It names 11 habits that give agent-written prose away and says what to write in place of each. It is one Markdown file with no scripts.',
+  lead: 'A skill that gets coding agents to write plainly. It names 11 habits that give agent-written prose away, such as claims with nothing behind them, and says what to write in place of each.',
+  sections: [
+    {
+      id: 'hu-why',
+      title: 'Why I built it',
+      body: 'Agents write most of the commit messages, pull request descriptions and READMEs in my repositories. I wanted that writing held to the standard I’d hold a person to: say what changed, name the command you ran and what it showed, and leave out words that only add polish.',
+    },
+    {
+      id: 'hu-how',
+      title: 'How it works',
+      items: [
+        {
+          id: 'file',
+          text: 'It is one Markdown file, which the agent loads before it drafts anything a person will read.',
+        },
+        {
+          id: 'covers',
+          text: 'It covers site copy, commit messages, pull request descriptions, READMEs, docs and code comments longer than a line. Button labels, code, tests and config are left alone.',
+        },
+        {
+          id: 'catch',
+          text: 'It lists 11 families of habits to catch, each with what to do about it. “Fully tested” becomes the command and its result. “It isn’t X, it’s Y” becomes Y.',
+        },
+        {
+          id: 'add',
+          text: 'It then says what to add, because text with no voice is as easy to spot: take a position, and hedge only when you are unsure.',
+        },
+      ],
+    },
+    {
+      id: 'hu-team',
+      title: 'What it does in a team',
+      body: 'Not every agent loads skills, so the repository also carries a short version of the rules in an AGENTS.md file, for agents that read that and nothing else. The same file is in four of my repositories. The standard then applies to every commit message and pull request description, whoever or whatever wrote it.',
+      links: [{ label: 'The short version, AGENTS.md', href: `${HUMANISE}/blob/main/AGENTS.md` }],
+    },
+    {
+      id: 'hu-privacy',
+      title: 'What it reads, writes and sends',
+      items: [
+        {
+          id: 'reads',
+          text: 'It reads nothing. The agent reads the skill; the skill reads no files.',
+        },
+        {
+          id: 'writes',
+          text: 'It writes nothing and runs nothing. A test checks that the skill’s folder holds one Markdown file and nothing else.',
+        },
+        { id: 'sends', text: 'It makes no network connections.' },
+      ],
+    },
+    {
+      id: 'hu-install',
+      title: 'Install',
+      body: 'The README has the install command, and the steps for copying the skill into a repository by hand.',
+      links: [{ label: 'Install Humanise', href: `${HUMANISE}#install` }],
+    },
+    {
+      id: 'hu-source',
+      title: 'Source',
+      body: 'Open source under the MIT licence. It owes its starting point to Wikipedia’s “Signs of AI writing” page.',
+      links: [
+        { label: 'Humanise on GitHub', href: HUMANISE },
+        {
+          label: 'Signs of AI writing, on Wikipedia',
+          href: 'https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing',
+        },
+      ],
+    },
+  ],
+};
+
+const SCROLLOBSERVER = {
+  repo: 'https://github.com/thisnamespace/ScrollObserver',
+  npm: 'https://www.npmjs.com/package/@thisnamespace/scrollobserver',
+};
+
+/** The page at /scrollobserver. */
+export const scrollObserverPage: ProductPage = {
+  path: '/scrollobserver',
+  title: 'ScrollObserver',
+  metaTitle: 'ScrollObserver: a React component and hook for infinite scroll | Michael Day',
+  description:
+    'ScrollObserver is a small React component and hook that call your function when an element scrolls into view. First published in 2019 and brought up to date in 2026, with tests against React 16 to 19.',
+  lead: 'A small React component and hook that call your function when an element scrolls into view. Put it after a list to load the next rows, or anywhere on a page to run something when the reader gets that far.',
+  sections: [
+    {
+      id: 'so-why',
+      title: 'Why I came back to it',
+      body: 'I published it in 2019 and then left it alone for seven years. By November 2026 it supported React 16 only, had no types, and could throw an error when it unmounted. Code with my name on it should either work or be taken down, so I brought it up to date.',
+    },
+    {
+      id: 'so-how',
+      title: 'How it works',
+      items: [
+        {
+          id: 'observe',
+          text: 'It renders an empty element and watches it with the browser’s IntersectionObserver. When the element scrolls into view, it calls your function.',
+        },
+        {
+          id: 'stop',
+          text: 'Set loadMore to false when there is nothing left to fetch, and the calls stop.',
+        },
+        {
+          id: 'hook',
+          text: 'The useScrollObserver hook does the same for an element you render yourself.',
+        },
+        {
+          id: 'fallback',
+          text: 'In a browser without IntersectionObserver it renders and does nothing.',
+        },
+      ],
+    },
+    {
+      id: 'so-current',
+      title: 'What keeping it current involved',
+      items: [
+        { id: 'matrix', text: 'Every push runs the tests against React 16, 17, 18 and 19.' },
+        {
+          id: 'types',
+          text: 'The source is TypeScript, and the published types are generated from it. The built files are committed, and the checks fail if they don’t match the source.',
+        },
+        {
+          id: 'publish',
+          text: 'Versions 0.1.0 and 0.2.0 went to npm from a workflow that holds no npm token. npm checks that the run came from this repository.',
+        },
+        {
+          id: 'compatible',
+          text: 'Those two versions added React 17 to 19, types, a hook and new options. Code written for the 2019 version runs unchanged.',
+        },
+      ],
+    },
+    {
+      id: 'so-team',
+      title: 'What it does in a team',
+      body: 'This is the standard I’d ask of any library a team owns, however small: tests against every version it claims to support, a build that can’t drift from its source, and a release that needs no stored secret.',
+    },
+    {
+      id: 'so-privacy',
+      title: 'What it reads, writes and sends',
+      items: [
+        {
+          id: 'reads',
+          text: 'It reads whether one element is on screen, through IntersectionObserver.',
+        },
+        { id: 'writes', text: 'It writes nothing and stores nothing.' },
+        {
+          id: 'sends',
+          text: 'It sends nothing. It has no dependencies of its own, and it calls only the function you give it.',
+        },
+      ],
+    },
+    {
+      id: 'so-install',
+      title: 'Install',
+      body: 'It’s on npm as @thisnamespace/scrollobserver, and works with React 16.8 and later. The README has the options and examples.',
+      links: [
+        { label: 'ScrollObserver on npm', href: SCROLLOBSERVER.npm },
+        { label: 'Options and examples', href: `${SCROLLOBSERVER.repo}#readme` },
+      ],
+    },
+    {
+      id: 'so-source',
+      title: 'Source',
+      body: 'Open source under the MIT licence.',
+      links: [{ label: 'ScrollObserver on GitHub', href: SCROLLOBSERVER.repo }],
+    },
+  ],
+};
+
+/** Every project page, in the order the projects are listed on the home page. */
+export const productPages: ProductPage[] = [scrollObserverPage, humanisePage, retroLedgerPage];
+
+/** The name a project page is built and served under: its path without the slash. */
+export const slugOf = (page: ProductPage) => page.path.slice(1);
 
 export const away: { title: string; body: string; places: PlaceGroup[]; photo?: Photo } = {
   title: 'Away from work',

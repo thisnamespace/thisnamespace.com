@@ -1,5 +1,12 @@
 import { test, expect, type Page } from '@playwright/test';
 
+/** Each project's page: its name under "Things I’ve built", and its address. */
+const PROJECT_PAGES = [
+  { name: 'ScrollObserver', path: '/scrollobserver' },
+  { name: 'Humanise', path: '/humanise' },
+  { name: 'Retro Ledger', path: '/retro-ledger' },
+];
+
 /** Follows a main-nav link, going through the drawer on small screens. */
 const followNavLink = async (page: Page, name: string, isMobile: boolean) => {
   if (isMobile) {
@@ -112,7 +119,7 @@ test.describe('Responsive layout', () => {
     test(`no horizontal scrolling on ${viewport.name}`, async ({ page }) => {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
 
-      for (const path of ['/', '/retro-ledger', '/no-such-page']) {
+      for (const path of ['/', ...PROJECT_PAGES.map((project) => project.path), '/no-such-page']) {
         await page.goto(path);
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth
@@ -344,7 +351,7 @@ test.describe('Living headline', () => {
 });
 
 test.describe('Clean start', () => {
-  for (const path of ['/', '/retro-ledger', '/no-such-page']) {
+  for (const path of ['/', ...PROJECT_PAGES.map((project) => project.path), '/no-such-page']) {
     test(`${path} loads without script errors or hydration warnings`, async ({ page }) => {
       const problems: string[] = [];
       page.on('pageerror', (error) => problems.push(error.message));
@@ -385,32 +392,6 @@ test.describe('Things I have built', () => {
 });
 
 test.describe('Retro Ledger page', () => {
-  test('is pre-built with its own title, address and description', async ({ page }) => {
-    const response = await page.goto('/retro-ledger');
-    const html = (await response?.text()) ?? '';
-    test.skip(
-      !html.includes('data-page="retro-ledger"'),
-      'Only the production build is pre-built.'
-    );
-
-    expect(response?.status()).toBe(200);
-    await expect(page).toHaveTitle(/^Retro Ledger: /);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
-      'href',
-      'https://thisnamespace.com/retro-ledger'
-    );
-    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
-      'content',
-      'https://thisnamespace.com/retro-ledger'
-    );
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
-      'content',
-      /^Retro Ledger /
-    );
-    // The home page's structured data describes Michael's profile, not this page.
-    await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
-  });
-
   test('says to install the skill before the extension, and links to both stores', async ({
     page,
   }) => {
@@ -434,17 +415,47 @@ test.describe('Retro Ledger page', () => {
       await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
     }
   });
+});
 
-  test('is reached from its entry under "Things I’ve built"', async ({ page }) => {
-    await page.goto('/');
+test.describe('Project pages', () => {
+  for (const { name, path } of PROJECT_PAGES) {
+    test(`${path} is pre-built with its own title, address and description`, async ({ page }) => {
+      const response = await page.goto(path);
+      const html = (await response?.text()) ?? '';
+      test.skip(
+        !html.includes(`data-page="${path.slice(1)}"`),
+        'Only the production build is pre-built.'
+      );
 
-    await page
-      .getByTestId('built-list')
-      .getByRole('link', { name: 'Retro Ledger', exact: true })
-      .click();
-    await expect(page).toHaveURL(/\/retro-ledger$/);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Retro Ledger');
-  });
+      expect(response?.status()).toBe(200);
+      await expect(page).toHaveTitle(new RegExp(`^${name}: `));
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        'href',
+        `https://thisnamespace.com${path}`
+      );
+      await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+        'content',
+        `https://thisnamespace.com${path}`
+      );
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+        'content',
+        new RegExp(`^${name} `)
+      );
+      await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
+    });
+
+    test(`${path} is reached from its entry under "Things I’ve built"`, async ({ page }) => {
+      await page.goto('/');
+
+      await page.getByTestId('built-list').getByRole('link', { name, exact: true }).click();
+      await expect(page).toHaveURL(new RegExp(`${path}$`));
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
+      for (const link of await page.locator('main a[href^="https://"]').all()) {
+        await expect(link).toHaveAttribute('target', '_blank');
+        await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+      }
+    });
+  }
 });
 
 test.describe('Away from work', () => {

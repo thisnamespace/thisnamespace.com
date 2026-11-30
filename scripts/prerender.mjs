@@ -1,7 +1,8 @@
 /* global console */
 // Turns the pages into HTML files after `vite build`, and writes the web server's config.
 //   dist/index.html          the home page
-//   dist/retro-ledger.html   /retro-ledger, the homepage of the Retro Ledger extension's listings
+//   dist/<slug>.html         one per project page, such as /retro-ledger, the homepage of
+//                            the Retro Ledger extension's listings
 //   dist/404.html            served by `serve` for any address that does not exist
 //   serve.build.json         serve.config.json plus a Content-Security-Policy made for this build
 import { createHash } from 'node:crypto';
@@ -73,7 +74,9 @@ const build = (page, { title, description, path: pagePath, noindex = false } = {
 
 const pages = {
   'index.html': build('home'),
-  'retro-ledger.html': build('retro-ledger', pageMeta['retro-ledger']),
+  ...Object.fromEntries(
+    Object.entries(pageMeta).map(([slug, meta]) => [`${slug}.html`, build(slug, meta)])
+  ),
   '404.html': build('not-found', { title: 'Page not found | Michael Day', noindex: true }),
 };
 for (const [file, html] of Object.entries(pages)) {
