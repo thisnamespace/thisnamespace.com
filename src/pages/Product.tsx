@@ -1,5 +1,4 @@
-import type { ProductLink } from '../types';
-import { retroLedgerPage as page } from '../data/content';
+import type { ProductLink, ProductPage } from '../types';
 
 const Links = ({ links }: { links: ProductLink[] }) => (
   <div className="built__links">
@@ -11,8 +10,8 @@ const Links = ({ links }: { links: ProductLink[] }) => (
   </div>
 );
 
-/** The page about Retro Ledger, which the extension's store listings link to. */
-const RetroLedger = () => (
+/** A page about one project. Its copy comes from `productPages` in the content file. */
+const Product = ({ page }: { page: ProductPage }) => (
   <div className="wrap plain-page product-page">
     <h1>{page.title}</h1>
     <p className="product-page__lead">{page.lead}</p>
@@ -44,4 +43,4 @@ const RetroLedger = () => (
   </div>
 );
 
-export default RetroLedger;
+export default Product;

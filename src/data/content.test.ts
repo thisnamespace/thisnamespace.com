@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   away,
@@ -7,8 +8,10 @@ import {
   interests,
   journey,
   loopStages,
+  productPages,
   profile,
   retroLedgerPage,
+  slugOf,
 } from './content';
 
 const ids = (items: { id: string }[]) => items.map((item) => item.id);
@@ -27,14 +30,42 @@ describe('site content', () => {
     expect(isUnique(away.places.flatMap((group) => group.names))).toBe(true);
   });
 
-  it('gives the Retro Ledger page secure links, and puts installing the skill first', () => {
-    const links = retroLedgerPage.sections.flatMap((section) => [
-      ...(section.links ?? []),
-      ...(section.items ?? []).flatMap((item) => item.links ?? []),
-    ]);
-    expect(links.length).toBeGreaterThan(0);
-    links.forEach((link) => expect(link.href).toMatch(/^https:\/\//));
-    expect(isUnique(ids(retroLedgerPage.sections))).toBe(true);
+  it('gives every project page secure links, and unique ids for its sections and items', () => {
+    expect(isUnique(productPages.map(slugOf))).toBe(true);
+    productPages.forEach((page) => {
+      const links = page.sections.flatMap((section) => [
+        ...(section.links ?? []),
+        ...(section.items ?? []).flatMap((item) => item.links ?? []),
+      ]);
+      expect(links.length).toBeGreaterThan(0);
+      links.forEach((link) => expect(link.href).toMatch(/^https:\/\//));
+      expect(isUnique(ids(page.sections))).toBe(true);
+      page.sections.forEach((section) => expect(isUnique(ids(section.items ?? []))).toBe(true));
+    });
+  });
+
+  it('says on every project page what it reads, writes and sends, and what it does in a team', () => {
+    // Retro Ledger's page predates this rule and covers the same ground under other headings.
+    productPages
+      .filter((page) => page !== retroLedgerPage)
+      .forEach((page) => {
+        const titles = page.sections.map((section) => section.title);
+        expect(titles).toContain('What it reads, writes and sends');
+        expect(titles).toContain('What it does in a team');
+      });
+  });
+
+  it('links every project page from "Things I’ve built", and lists it in the sitemap', () => {
+    const sitemap = readFileSync('public/sitemap.xml', 'utf8');
+    const linked = built.items.flatMap((item) => (item.page ? [item.page] : []));
+    productPages.forEach((page) => {
+      expect(linked).toContain(page.path);
+      expect(sitemap).toContain(`<loc>https://thisnamespace.com${page.path}</loc>`);
+    });
+    expect(linked.length).toBe(productPages.length);
+  });
+
+  it('puts installing the skill first on the Retro Ledger page', () => {
     const install = retroLedgerPage.sections.find((section) => section.id === 'rl-install');
     expect(install?.items?.map((item) => item.id)).toEqual(['skill', 'extension', 'run']);
     expect(built.items.find((item) => item.id === 'retro-ledger')?.page).toBe(retroLedgerPage.path);

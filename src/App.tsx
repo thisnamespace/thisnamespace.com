@@ -5,29 +5,29 @@ import Shortcuts from './components/Shortcuts';
 import ErrorBoundary from './components/ErrorBoundary';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
-import RetroLedger from './pages/RetroLedger';
-import { shortcuts } from './data/content';
+import Product from './pages/Product';
+import { productPages, shortcuts, slugOf } from './data/content';
 
-export type PageName = 'home' | 'retro-ledger' | 'not-found';
+/** 'home', 'not-found', or the slug of a project page such as 'retro-ledger'. */
+export type PageName = string;
 
 export interface AppProps {
   page: PageName;
 }
 
 /**
- * The whole site. There are three pages, each pre-built to HTML, so there is no router:
- * the server decides which file to send and the browser brings that page to life.
+ * The whole site: the home page, one page per project, and a not-found page. Each is
+ * pre-built to HTML, so there is no router: the server decides which file to send and
+ * the browser brings that page to life.
  */
-const PAGES = { home: Home, 'retro-ledger': RetroLedger, 'not-found': NotFound };
-
 const App = ({ page }: AppProps) => {
-  const Page = PAGES[page];
+  const product = productPages.find((candidate) => slugOf(candidate) === page);
   return (
     <ErrorBoundary>
       <ThemeProvider>
         <Header />
         <main id="main-content">
-          <Page />
+          {product ? <Product page={product} /> : page === 'home' ? <Home /> : <NotFound />}
         </main>
         <Footer />
         <Shortcuts

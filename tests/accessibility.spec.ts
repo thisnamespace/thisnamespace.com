@@ -4,6 +4,8 @@ import AxeBuilder from '@axe-core/playwright';
 const PAGES = [
   { name: 'home page', path: '/' },
   { name: 'Retro Ledger page', path: '/retro-ledger' },
+  { name: 'Humanise page', path: '/humanise' },
+  { name: 'ScrollObserver page', path: '/scrollobserver' },
   { name: 'not-found page', path: '/no-such-page' },
 ];
 

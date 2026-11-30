@@ -3,7 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import './styles/fonts.css';
 import './styles/site.css';
 import App, { type PageName } from './App';
-import { retroLedgerPage } from './data/content';
+import { productPages, slugOf } from './data/content';
 
 const container = document.getElementById('root')!;
 const prebuiltPage = container.dataset.page as PageName | undefined;
@@ -14,7 +14,10 @@ if (!prebuiltPage && window.location.pathname.startsWith('/work/')) {
 }
 
 // The dev server has no pre-built pages, so the address decides.
-const DEV_PAGES: Record<string, PageName> = { '/': 'home', '/retro-ledger': 'retro-ledger' };
+const DEV_PAGES: Record<string, PageName> = {
+  '/': 'home',
+  ...Object.fromEntries(productPages.map((product) => [product.path, slugOf(product)])),
+};
 const page: PageName = prebuiltPage ?? DEV_PAGES[window.location.pathname] ?? 'not-found';
 
 const app = (
@@ -30,8 +33,9 @@ if (prebuiltPage) {
   // Dev server: nothing is pre-built, so render from scratch.
   if (page === 'not-found') {
     document.title = 'Page not found | Michael Day';
-  } else if (page === 'retro-ledger') {
-    document.title = retroLedgerPage.metaTitle;
+  } else {
+    const product = productPages.find((candidate) => slugOf(candidate) === page);
+    if (product) document.title = product.metaTitle;
   }
   createRoot(container).render(app);
 }
