@@ -218,6 +218,25 @@ export const built = {
         },
       ],
     },
+    {
+      id: 'retro-ledger',
+      name: 'Retro Ledger',
+      body: 'A retro skill for coding agents that keeps score. It looks through past sessions and git history, suggests up to three changes to the agent’s instructions, then checks two weeks later whether each one helped. Rules that changed nothing get deleted. It runs on your machine and shares nothing with the agent until you say yes.',
+      links: [
+        {
+          label: 'Retro Ledger on GitHub',
+          href: 'https://github.com/thisnamespace/retro-ledger',
+        },
+        {
+          label: 'Retro Ledger for VS Code',
+          href: 'https://marketplace.visualstudio.com/items?itemName=thisnamespace.retro-ledger',
+        },
+        {
+          label: 'Retro Ledger on Open VSX',
+          href: 'https://open-vsx.org/extension/thisnamespace/retro-ledger',
+        },
+      ],
+    },
   ] satisfies BuiltItem[],
 };
 

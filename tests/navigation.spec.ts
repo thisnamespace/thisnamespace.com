@@ -347,14 +347,18 @@ test.describe('Clean start', () => {
 });
 
 test.describe('Things I have built', () => {
-  test('lists both projects with links that open safely in a new tab', async ({ page }) => {
+  test('lists each project with links that open safely in a new tab', async ({ page }) => {
     await page.goto('/');
 
     const list = page.getByTestId('built-list');
-    await expect(list.getByRole('listitem')).toHaveCount(2);
+    await expect(list.getByRole('listitem')).toHaveCount(3);
     await expect(list.getByRole('link', { name: 'ScrollObserver on npm' })).toHaveAttribute(
       'href',
       'https://www.npmjs.com/package/@thisnamespace/scrollobserver'
+    );
+    await expect(list.getByRole('link', { name: 'Retro Ledger on Open VSX' })).toHaveAttribute(
+      'href',
+      'https://open-vsx.org/extension/thisnamespace/retro-ledger'
     );
     for (const link of await list.getByRole('link').all()) {
       await expect(link).toHaveAttribute('target', '_blank');
