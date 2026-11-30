@@ -214,8 +214,8 @@ export const built = {
       body: 'A skill that gets AI agents to write plainly and specifically, the way a person would. I use it on this site’s own copy and on its commit messages.',
       links: [
         {
-          label: 'Read the Humanise skill',
-          href: 'https://github.com/thisnamespace/thisnamespace.github.io/blob/claude/director-site/.claude/skills/humanise/SKILL.md',
+          label: 'Humanise on GitHub',
+          href: 'https://github.com/thisnamespace/Humanise',
         },
       ],
     },

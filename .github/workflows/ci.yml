@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, development, claude/director-site]
+    branches: [main]
   pull_request:
 
 # Read-only: nothing here needs to write to the repository.
