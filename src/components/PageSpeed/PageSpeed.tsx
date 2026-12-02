@@ -25,6 +25,7 @@ const formatBytes = (bytes: number): string =>
 /** Live performance numbers for this visit, shown between the site's square brackets. */
 const PageSpeed = ({ title, note, labels, unavailable, cached, metrics }: PageSpeedProps) => {
   const missing = metrics.settled ? unavailable : '…';
+  const weightOf = (bytes: number): string => (bytes === 0 ? cached : formatBytes(bytes));
 
   const rows: { id: string; label: string; value: string; known: boolean }[] = [
     {
@@ -48,12 +49,7 @@ const PageSpeed = ({ title, note, labels, unavailable, cached, metrics }: PageSp
     {
       id: 'weight',
       label: labels.weight,
-      value:
-        metrics.transferBytes === undefined
-          ? missing
-          : metrics.transferBytes === 0
-            ? cached
-            : formatBytes(metrics.transferBytes),
+      value: metrics.transferBytes === undefined ? missing : weightOf(metrics.transferBytes),
       known: metrics.transferBytes !== undefined,
     },
   ];

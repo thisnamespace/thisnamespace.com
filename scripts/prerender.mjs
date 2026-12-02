@@ -40,7 +40,7 @@ const SITE = 'https://thisnamespace.com/';
 const homeTitle = template.match(/<title>(.*?)<\/title>/s)[1];
 const homeDescription = template.match(/<meta name="description" content="([^"]*)"/)[1];
 const attribute = (text) =>
-  text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 
 const build = (page, { title, description, path: pagePath, noindex = false } = {}) => {
   let html = template
@@ -79,9 +79,9 @@ const pages = {
   ),
   '404.html': build('not-found', { title: 'Page not found | Michael Day', noindex: true }),
 };
-for (const [file, html] of Object.entries(pages)) {
-  await writeFile(path.join(dist, file), html);
-}
+await Promise.all(
+  Object.entries(pages).map(([file, html]) => writeFile(path.join(dist, file), html))
+);
 await rm(path.join(root, 'dist-ssr'), { recursive: true, force: true });
 
 // The policy only lets the browser run scripts that are in this build. Inline scripts are

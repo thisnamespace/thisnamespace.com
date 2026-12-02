@@ -65,6 +65,8 @@ const DeliveryLoop = ({
 
   const justFinished = !running && activeIndex === null && rounds > 0;
 
+  const startLabel = rounds > 0 ? rerunLabel : runLabel;
+
   return (
     <figure
       className={`loop${activeIndex !== null ? ' has-active' : ''}`}
@@ -110,7 +112,7 @@ const DeliveryLoop = ({
         data-testid="loop-run"
       >
         <Icon name={running ? 'stop' : 'play'} />
-        {running ? stopLabel : rounds > 0 ? rerunLabel : runLabel}
+        {running ? stopLabel : startLabel}
       </button>
 
       {/* Announces the stage as the loop runs, for screen reader users. */}

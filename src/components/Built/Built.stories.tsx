@@ -20,9 +20,10 @@ export const Default: Story = {
     await expect(list.getAllByRole('listitem')).toHaveLength(built.items.length);
     // Links to other sites open in a new tab; a project's own page on this site does not.
     const links = list.getAllByRole('link');
-    for (const link of links.filter((a) => a.getAttribute('href')?.startsWith('https://'))) {
-      await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
-    }
+    const external = links.filter((a) => a.getAttribute('href')?.startsWith('https://'));
+    await Promise.all(
+      external.map((link) => expect(link).toHaveAttribute('rel', 'noopener noreferrer'))
+    );
     const own = links.find((a) => a.getAttribute('href') === '/retro-ledger');
     await expect(own).toBeDefined();
     await expect(own).not.toHaveAttribute('target');

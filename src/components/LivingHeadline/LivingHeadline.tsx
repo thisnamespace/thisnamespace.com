@@ -60,7 +60,7 @@ const LivingHeadline = ({ id, text, pointerArea }: LivingHeadlineProps) => {
     };
 
     const fontsReady = document.fonts?.ready ?? Promise.resolve();
-    fontsReady.then(() => {
+    void fontsReady.then(() => {
       if (!cancelled) {
         lockWidths();
         lastWidth = heading.clientWidth;
