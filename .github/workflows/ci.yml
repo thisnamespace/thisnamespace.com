@@ -29,18 +29,18 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: 1.4.4
-      - run: bun install --frozen-lockfile
+      - run: bun install --frozen-lockfile --ignore-scripts
       - name: Known vulnerabilities in what runs on the site
         run: bun audit --omit=dev --audit-level=high
       - run: bun run type-check
       - run: bun run lint
       - run: bun run test:unit
       - name: Install Chrome for the browser tests
-        run: bunx playwright install --with-deps chromium
+        run: node_modules/.bin/playwright install --with-deps chromium
       - name: Storybook component tests
         run: bun run test:components
       # Builds the production site and tests that, on a desktop and a phone-sized screen.
-      - run: bunx playwright test --project=chromium --project="Mobile Chrome"
+      - run: node_modules/.bin/playwright test --project=chromium --project="Mobile Chrome"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
@@ -61,9 +61,9 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: 1.4.4
-      - run: bun install --frozen-lockfile
-      - run: bunx playwright install --with-deps firefox webkit
-      - run: bunx playwright test --project=firefox --project=webkit --project="Mobile Safari"
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: node_modules/.bin/playwright install --with-deps firefox webkit
+      - run: node_modules/.bin/playwright test --project=firefox --project=webkit --project="Mobile Safari"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:

@@ -34,7 +34,7 @@ export const ThemeCycle: Story = {
   ],
   play: async ({ canvasElement }) => {
     const button = within(canvasElement).getByTestId('theme-button');
-    const before = button.getAttribute('data-theme-setting');
+    const before = button.dataset.themeSetting;
     await userEvent.click(button);
     await expect(button).not.toHaveAttribute('data-theme-setting', before ?? '');
   },

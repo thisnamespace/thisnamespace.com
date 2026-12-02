@@ -542,15 +542,6 @@ dl {
   color: var(--panel-text);
 }
 
-.loop::before,
-.loop::after,
-.speed__grid::before,
-.speed__grid::after {
-  content: '';
-  position: absolute;
-  pointer-events: none;
-}
-
 /*
  * Curly braces that stretch to any height: a top hook, the middle point and a bottom
  * hook are small fixed drawings, and two straight runs fill the gaps between them.
@@ -560,6 +551,9 @@ dl {
 .loop::after,
 .speed__grid::before,
 .speed__grid::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
   width: 20px;
   background: var(--brace);
   --brace-mask:

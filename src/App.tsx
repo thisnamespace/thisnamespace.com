@@ -22,13 +22,12 @@ export interface AppProps {
  */
 const App = ({ page }: AppProps) => {
   const product = productPages.find((candidate) => slugOf(candidate) === page);
+  const fallback = page === 'home' ? <Home /> : <NotFound />;
   return (
     <ErrorBoundary>
       <ThemeProvider>
         <Header />
-        <main id="main-content">
-          {product ? <Product page={product} /> : page === 'home' ? <Home /> : <NotFound />}
-        </main>
+        <main id="main-content">{product ? <Product page={product} /> : fallback}</main>
         <Footer />
         <Shortcuts
           title={shortcuts.title}

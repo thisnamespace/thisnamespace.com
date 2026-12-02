@@ -62,7 +62,7 @@ describe('site content', () => {
       expect(linked).toContain(page.path);
       expect(sitemap).toContain(`<loc>https://thisnamespace.com${page.path}</loc>`);
     });
-    expect(linked.length).toBe(productPages.length);
+    expect(linked).toHaveLength(productPages.length);
   });
 
   it('puts installing the skill first on the Retro Ledger page', () => {
