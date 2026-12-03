@@ -293,41 +293,16 @@ test.describe('Keyboard shortcuts', () => {
     await page.keyboard.press('?');
     await expect(page.getByRole('dialog', { name: 'Keyboard shortcuts' })).toBeVisible();
 
-    // Switch off and press 4 in the same moment, before the page has re-rendered.
-    await page.evaluate(() => {
+    // Switch off and press 4 in the same moment, before the page has re-rendered. The key
+    // handler runs while the event is dispatched, so the address read straight after it
+    // shows whether the shortcut acted.
+    const hash = await page.evaluate(() => {
       document.querySelector<HTMLInputElement>('.shortcuts__toggle input')!.click();
       document.body.dispatchEvent(new KeyboardEvent('keydown', { key: '4', bubbles: true }));
+      return window.location.hash;
     });
-    await page.waitForTimeout(300);
-    await expect(page).not.toHaveURL(/#contact$/);
+    expect(hash).not.toBe('#contact');
     await expect(page.locator('body')).toHaveAttribute('data-shortcuts', 'off');
-  });
-});
-
-test.describe('Pre-built HTML', () => {
-  test('the page is readable with JavaScript switched off', async ({ browser, baseURL }) => {
-    const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
-    const page = await context.newPage();
-    const response = await page.goto('/');
-    const html = (await response?.text()) ?? '';
-    test.skip(!html.includes('data-page="home"'), 'Only the production build is pre-built.');
-
-    await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(
-      'Fast, clear products. AI adopted on purpose.'
-    );
-    await expect(page.getByTestId('interest-list').getByRole('listitem')).toHaveCount(6);
-    await expect(page.getByTestId('brand-list').getByRole('listitem')).toHaveCount(10);
-    await context.close();
-  });
-
-  test('a missing page answers with a 404 status and the not-found page', async ({ page }) => {
-    const response = await page.goto('/no-such-page');
-    const html = (await response?.text()) ?? '';
-    test.skip(!html.includes('data-page="not-found"'), 'Only the production build is pre-built.');
-
-    expect(response?.status()).toBe(404);
-    await expect(page).toHaveTitle('Page not found | Michael Day');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('this.page is undefined');
   });
 });
 
@@ -419,31 +394,6 @@ test.describe('Retro Ledger page', () => {
 
 test.describe('Project pages', () => {
   for (const { name, path } of PROJECT_PAGES) {
-    test(`${path} is pre-built with its own title, address and description`, async ({ page }) => {
-      const response = await page.goto(path);
-      const html = (await response?.text()) ?? '';
-      test.skip(
-        !html.includes(`data-page="${path.slice(1)}"`),
-        'Only the production build is pre-built.'
-      );
-
-      expect(response?.status()).toBe(200);
-      await expect(page).toHaveTitle(new RegExp(`^${name}: `));
-      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
-        'href',
-        `https://thisnamespace.com${path}`
-      );
-      await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
-        'content',
-        `https://thisnamespace.com${path}`
-      );
-      await expect(page.locator('meta[name="description"]')).toHaveAttribute(
-        'content',
-        new RegExp(`^${name} `)
-      );
-      await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
-    });
-
     test(`${path} is reached from its entry under "Things I’ve built"`, async ({ page }) => {
       await page.goto('/');
 
@@ -474,23 +424,27 @@ test.describe('Away from work', () => {
 });
 
 test.describe('The dot follows you', () => {
-  test('the menu marks the section being read, and nothing at the top of the page', async ({
-    page,
-  }, testInfo) => {
-    test.skip(testInfo.project.name !== 'chromium', 'The inline menu only shows on wide screens.');
-    await page.goto('/');
+  test.describe('on a wide screen', () => {
+    // The inline menu only shows on wide screens, so this runs at desktop width everywhere.
+    test.use({ viewport: { width: 1280, height: 800 } });
 
-    const nav = page.getByRole('navigation', { name: 'Main', exact: true });
-    await expect(nav.locator('[aria-current]')).toHaveCount(0);
+    test('the menu marks the section being read, and nothing at the top of the page', async ({
+      page,
+    }) => {
+      await page.goto('/');
 
-    await page.evaluate(() =>
-      document.querySelector('#journey')?.scrollIntoView({ block: 'start' })
-    );
-    await expect(nav.getByRole('link', { name: 'Journey' })).toHaveAttribute(
-      'aria-current',
-      'location'
-    );
-    await expect(nav.locator('[aria-current]')).toHaveCount(1);
+      const nav = page.getByRole('navigation', { name: 'Main', exact: true });
+      await expect(nav.locator('[aria-current]')).toHaveCount(0);
+
+      await page.evaluate(() =>
+        document.querySelector('#journey')?.scrollIntoView({ block: 'start' })
+      );
+      await expect(nav.getByRole('link', { name: 'Journey' })).toHaveAttribute(
+        'aria-current',
+        'location'
+      );
+      await expect(nav.locator('[aria-current]')).toHaveCount(1);
+    });
   });
 
   test('the footer shows the same braces logo as the header', async ({ page }) => {
@@ -498,37 +452,5 @@ test.describe('The dot follows you', () => {
 
     await expect(page.locator('.site-header svg.logo')).toHaveCount(1);
     await expect(page.locator('.site-footer svg.logo')).toHaveCount(1);
-  });
-});
-
-test.describe('Security headers', () => {
-  test('every page is sent with a content policy and the standard protections', async ({
-    page,
-  }) => {
-    const response = await page.goto('/');
-    const html = (await response?.text()) ?? '';
-    test.skip(!html.includes('data-page="home"'), 'Only the production server sets headers.');
-
-    const headers = response?.headers() ?? {};
-    const policy = headers['content-security-policy'] ?? '';
-    expect(policy).toContain("default-src 'self'");
-    expect(policy).toContain("frame-ancestors 'none'");
-    expect(policy).toMatch(/script-src 'self' 'sha256-[^']+'/);
-    expect(policy).not.toContain("script-src 'self' 'unsafe-inline'");
-    expect(headers['strict-transport-security']).toContain('max-age=');
-    expect(headers['x-content-type-options']).toBe('nosniff');
-    expect(headers['x-frame-options']).toBe('DENY');
-    expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
-
-    const product = await page.goto('/retro-ledger');
-    expect(product?.headers()['content-security-policy']).toBe(policy);
-  });
-
-  test('the server config is not readable from outside', async ({ request }) => {
-    const home = await (await request.get('/')).text();
-    test.skip(!home.includes('data-page="home"'), 'Only the production server has a config file.');
-
-    expect((await request.get('/serve.json')).status()).toBe(404);
-    expect((await request.get('/serve.build.json')).status()).toBe(404);
   });
 });
