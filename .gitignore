@@ -51,3 +51,4 @@ storybook-static
 
 # Written by scripts/prerender.mjs
 serve.build.json
+/playwright.local.config.ts

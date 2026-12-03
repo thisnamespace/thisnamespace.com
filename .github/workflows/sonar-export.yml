@@ -13,6 +13,10 @@ on:
         description: Branch to report on. Leave empty for main.
         required: false
         type: string
+      pull_request:
+        description: Pull request number to report on, in place of a branch.
+        required: false
+        type: string
   pull_request:
     paths:
       - .github/workflows/sonar-export.yml
@@ -35,6 +39,7 @@ jobs:
       # Named, because the branch SonarQube Cloud treats as the project's main
       # one can be an older default that is no longer scanned.
       SONAR_BRANCH: ${{ inputs.branch || 'main' }}
+      SONAR_PULL_REQUEST: ${{ inputs.pull_request }}
     steps:
       # Pull requests from forks and from Dependabot are not given secrets. Skip
       # with a notice there, as the scan does.
@@ -63,7 +68,11 @@ jobs:
             shift
             local args=()
             for param in "$@"; do args+=(--data-urlencode "$param"); done
-            if [ -n "$SONAR_BRANCH" ]; then args+=(--data-urlencode "branch=$SONAR_BRANCH"); fi
+            if [ -n "$SONAR_PULL_REQUEST" ]; then
+              args+=(--data-urlencode "pullRequest=$SONAR_PULL_REQUEST")
+            elif [ -n "$SONAR_BRANCH" ]; then
+              args+=(--data-urlencode "branch=$SONAR_BRANCH")
+            fi
             curl --silent --show-error --fail-with-body --get \
               --header "Authorization: Bearer $SONAR_TOKEN" \
               "${args[@]}" "$SONAR_HOST/api/$path"

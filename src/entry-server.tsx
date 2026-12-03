@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
-import App, { type PageName } from './App';
+import App from './App';
 import { productPages, slugOf } from './data/content';
 import bricolageUrl from './assets/fonts/bricolage-grotesque.woff2?url';
 import sourceSerifUrl from './assets/fonts/source-serif-4.woff2?url';
@@ -17,7 +17,7 @@ export const pageMeta = Object.fromEntries(
 );
 
 /** Renders one page to an HTML string at build time. */
-export const render = (page: PageName): string =>
+export const render = (page: string): string =>
   renderToString(
     <StrictMode>
       <App page={page} />
