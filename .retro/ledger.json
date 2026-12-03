@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "R-001",
+      "added": "2026-12-03T15:38:15.842Z",
+      "friction": "Site copy stated career facts that were wrong or unstated, such as the employer behind a piece of work, and needed six correction commits in one evening",
+      "change": {
+        "file": "AGENTS.md",
+        "summary": "Take career facts only from what Michael has written, ask instead of inferring, and keep team sizes and employer specifics off the site",
+        "anchor": "Facts about Michael's career (employers, which employer a piece of work was done at, role scope, dates) come only from what he has written. Ask instead of inferring them. Team sizes and employer specifics stay off the site.",
+        "kind": "instruction"
+      },
+      "signal": {
+        "type": "commit-message",
+        "pattern": "^fix\\(content\\)"
+      },
+      "baseline": {
+        "days": 30,
+        "count": 6,
+        "total": 43,
+        "unit": "commits"
+      },
+      "reviewAfter": "2026-12-17",
+      "checks": [],
+      "status": "active"
+    }
+  ]
+}
