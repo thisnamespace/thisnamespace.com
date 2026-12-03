@@ -8,11 +8,9 @@ import NotFound from './pages/NotFound';
 import Product from './pages/Product';
 import { productPages, shortcuts, slugOf } from './data/content';
 
-/** 'home', 'not-found', or the slug of a project page such as 'retro-ledger'. */
-export type PageName = string;
-
 export interface AppProps {
-  page: PageName;
+  /** 'home', 'not-found', or the slug of a project page such as 'retro-ledger'. */
+  page: string;
 }
 
 /**

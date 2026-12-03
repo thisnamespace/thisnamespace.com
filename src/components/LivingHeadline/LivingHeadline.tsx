@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { toSentences } from './sentences';
 
 export interface LivingHeadlineProps {
   id?: string;
@@ -12,10 +13,6 @@ const HEAVY = 800;
 const LIGHT = 300;
 /** Distance from the pointer, in pixels, at which a letter is at its lightest. */
 const REACH = 320;
-
-/** "One. Two." becomes ["One.", "Two."] */
-const toSentences = (text: string): string[] =>
-  text.match(/[^.!?]+[.!?]+/g)?.map((part) => part.trim()) ?? [text];
 
 /**
  * A headline whose letters change weight: once on load, then following the pointer,

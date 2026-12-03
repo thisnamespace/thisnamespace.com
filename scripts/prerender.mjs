@@ -42,6 +42,16 @@ const homeDescription = template.match(/<meta name="description" content="([^"]*
 const attribute = (text) =>
   text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 
+// Cuts the home page's JSON-LD block, from its comment to the end of its script tag,
+// with the blank space in front of it. Searching for the two ends keeps it linear.
+const STRUCTURED_DATA = '<!-- Structured Data (JSON-LD) -->';
+const withoutStructuredData = (html) => {
+  const start = html.indexOf(STRUCTURED_DATA);
+  const end = start === -1 ? -1 : html.indexOf('</script>', start);
+  if (end === -1) return html;
+  return html.slice(0, start).trimEnd() + html.slice(end + '</script>'.length);
+};
+
 const build = (page, { title, description, path: pagePath, noindex = false } = {}) => {
   let html = template
     .replace(stylesheetTag[0], () => inlineStyles)
@@ -60,11 +70,8 @@ const build = (page, { title, description, path: pagePath, noindex = false } = {
         `<link rel="canonical" href="${SITE}"`,
         `<link rel="canonical" href="${SITE}${pagePath.slice(1)}"`
       )
-      .replaceAll(`content="${SITE}"`, `content="${SITE}${pagePath.slice(1)}"`)
-      .replace(
-        /\s*<!-- Structured Data \(JSON-LD\) -->\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/,
-        ''
-      );
+      .replaceAll(`content="${SITE}"`, `content="${SITE}${pagePath.slice(1)}"`);
+    html = withoutStructuredData(html);
   }
   if (noindex) {
     html = html.replace('content="index, follow"', 'content="noindex"');
