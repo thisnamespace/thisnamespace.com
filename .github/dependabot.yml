@@ -1,6 +1,11 @@
 version: 2
 updates:
   - package-ecosystem: bun
+    # Conventional Commits, as the Commits rule in AGENTS.md and FACTORY.md asks:
+    # 'build(deps): Bump ...', or '(deps-dev)' for development ones.
+    commit-message:
+      prefix: build
+      include: scope
     directory: /
     assignees: [thisnamespace]
     schedule:
@@ -22,6 +27,11 @@ updates:
       - dependency-name: '@eslint/js'
         update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
+    # Conventional Commits, as the Commits rule in AGENTS.md and FACTORY.md asks:
+    # 'ci(deps): Bump ...'.
+    commit-message:
+      prefix: ci
+      include: scope
     directory: /
     assignees: [thisnamespace]
     schedule:
