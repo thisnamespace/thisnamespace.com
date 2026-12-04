@@ -5,6 +5,7 @@ const PROJECT_PAGES = [
   { name: 'ScrollObserver', path: '/scrollobserver' },
   { name: 'Humanise', path: '/humanise' },
   { name: 'Retro Ledger', path: '/retro-ledger' },
+  { name: 'Factory', path: '/factory' },
 ];
 
 /** Follows a main-nav link, going through the drawer on small screens. */
@@ -350,7 +351,7 @@ test.describe('Things I have built', () => {
     await page.goto('/');
 
     const list = page.getByTestId('built-list');
-    await expect(list.getByRole('listitem')).toHaveCount(3);
+    await expect(list.getByRole('listitem')).toHaveCount(4);
     await expect(list.getByRole('link', { name: 'ScrollObserver on npm' })).toHaveAttribute(
       'href',
       'https://www.npmjs.com/package/@thisnamespace/scrollobserver'
