@@ -8,6 +8,7 @@ const PROJECT_PAGES = [
   { name: 'ScrollObserver', path: '/scrollobserver' },
   { name: 'Humanise', path: '/humanise' },
   { name: 'Retro Ledger', path: '/retro-ledger' },
+  { name: 'Factory', path: '/factory' },
 ];
 
 test.describe('Pre-built HTML', () => {
