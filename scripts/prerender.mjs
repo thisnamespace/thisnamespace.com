@@ -5,10 +5,13 @@
 //                            the Retro Ledger extension's listings
 //   dist/404.html            served by `serve` for any address that does not exist
 //   serve.build.json         serve.config.json plus a Content-Security-Policy made for this build
+//   dist/_headers            the same headers, for a static host that has no `serve` to read them
+//   dist/_redirects          the same redirects, for a static host
 import { createHash } from 'node:crypto';
-import { readFile, writeFile, rm } from 'node:fs/promises';
+import { readdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
+import { headersFile, redirectsFile } from './static-host.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const dist = path.join(root, 'dist');
@@ -126,8 +129,24 @@ if (!everyResponse) {
 everyResponse.headers.push({ key: 'Content-Security-Policy', value: contentSecurityPolicy });
 await writeFile(path.join(root, 'serve.build.json'), `${JSON.stringify(serveConfig, null, 2)}\n`);
 
+// A static host reads clean addresses (/humanise, not /humanise.html) from vercel.json, and
+// headers and redirects from two files in dist/. All three must say what `serve` is told.
+const vercel = JSON.parse(await readFile(path.join(root, 'vercel.json'), 'utf8'));
+for (const key of ['cleanUrls', 'trailingSlash']) {
+  if (serveConfig[key] !== vercel[key]) {
+    throw new Error(`serve.config.json and vercel.json must have the same ${key}.`);
+  }
+}
+const files = (await readdir(dist, { recursive: true, withFileTypes: true }))
+  .filter((entry) => entry.isFile())
+  .map((entry) => path.relative(dist, path.join(entry.parentPath, entry.name)))
+  .map((file) => `/${file.split(path.sep).join('/')}`)
+  .filter((file) => file !== '/_headers' && file !== '/_redirects');
+await writeFile(path.join(dist, '_headers'), headersFile(serveConfig, files));
+await writeFile(path.join(dist, '_redirects'), redirectsFile(serveConfig));
+
 console.log(
   `Pre-built ${Object.keys(pages)
     .map((file) => `dist/${file}`)
-    .join(', ')}, and wrote serve.build.json`
+    .join(', ')}, and wrote serve.build.json, dist/_headers and dist/_redirects`
 );
