@@ -12,33 +12,43 @@
  */
 const matcher = (source) => {
   const pattern = source.startsWith('/') ? source : `/${source}`;
-  const unreadable = () => new Error(`static-host: cannot read the headers pattern "${source}".`);
   let expression = '';
   for (let i = 0; i < pattern.length;) {
-    if (pattern.startsWith('/**/', i)) {
-      expression += '/(?:.*/)?';
-      i += 4;
-    } else if (pattern.startsWith('/**', i) && i + 3 === pattern.length) {
-      expression += '/.*';
-      i += 3;
-    } else if (pattern.startsWith('@(', i)) {
-      const end = pattern.indexOf(')', i);
-      const choices = pattern.slice(i + 2, end).split('|');
-      if (end === -1 || choices.some((choice) => !/^[\w.-]+$/.test(choice))) throw unreadable();
-      expression += `(?:${choices.map((choice) => choice.replaceAll('.', '\\.')).join('|')})`;
-      i = end + 1;
-    } else if (pattern[i] === '*' && pattern[i + 1] !== '*') {
-      expression += '[^/]*';
-      i += 1;
-    } else if (/[\w/.-]/.test(pattern[i])) {
-      expression += pattern[i] === '.' ? '\\.' : pattern[i];
-      i += 1;
-    } else {
-      throw unreadable();
-    }
+    const piece = readPiece(pattern, i);
+    if (!piece) throw new Error(`static-host: cannot read the headers pattern "${source}".`);
+    expression += piece.expression;
+    i = piece.next;
   }
   const test = new RegExp(`^${expression}$`);
   return (file) => test.test(file);
+};
+
+/**
+ * Reads the piece of a pattern that starts at `i`. Returns the regular expression for it and
+ * where the next piece starts, or nothing if the piece is not one `matcher` knows.
+ *
+ * @param {string} pattern
+ * @param {number} i
+ * @returns {{ expression: string, next: number } | undefined}
+ */
+const readPiece = (pattern, i) => {
+  if (pattern.startsWith('/**/', i)) return { expression: '/(?:.*/)?', next: i + 4 };
+  if (pattern.startsWith('/**', i) && i + 3 === pattern.length) {
+    return { expression: '/.*', next: i + 3 };
+  }
+  if (pattern.startsWith('@(', i)) {
+    const end = pattern.indexOf(')', i);
+    if (end === -1) return undefined;
+    const choices = pattern.slice(i + 2, end).split('|');
+    if (choices.some((choice) => !/^[\w.-]+$/.test(choice))) return undefined;
+    const escaped = choices.map((choice) => choice.replaceAll('.', String.raw`\.`));
+    return { expression: `(?:${escaped.join('|')})`, next: end + 1 };
+  }
+  if (pattern[i] === '*' && pattern[i + 1] !== '*') return { expression: '[^/]*', next: i + 1 };
+  if (/[\w/.-]/.test(pattern[i])) {
+    return { expression: pattern[i] === '.' ? String.raw`\.` : pattern[i], next: i + 1 };
+  }
+  return undefined;
 };
 
 /**
@@ -71,7 +81,7 @@ export function headersFile(config, files) {
   }
 
   const blocks = [...files]
-    .sort()
+    .sort((a, b) => a.localeCompare(b, 'en'))
     .filter((file) => !same(headersFor(file), everywhere))
     .map((file) => block(file, headersFor(file)));
   if (everywhere.size) blocks.push(block('/*', everywhere));
