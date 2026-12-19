@@ -734,32 +734,25 @@ dl {
 
 /* ---------- Brands ---------- */
 
-.brands__list {
+.brands {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem 1.5rem;
+  gap: clamp(1.5rem, 3vw, 2rem);
   margin-top: 2rem;
+}
+
+.brands__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2rem;
+  margin-top: 0.75rem;
 }
 
 .brands__list li {
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
-  font-weight: 620;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-}
-
-@media (min-width: 37.5rem) {
-  .brands__list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 56.25rem) {
-  .brands__list {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    row-gap: 1.5rem;
-  }
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  font-weight: 560;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
 }
 
 /* ---------- Interests ---------- */
@@ -858,7 +851,8 @@ dl {
   margin-top: clamp(2.5rem, 6vw, 3.5rem);
 }
 
-.path__label {
+.path__label,
+.brands__label {
   color: var(--accent);
   font-family: var(--font-display);
   font-size: 0.975rem;

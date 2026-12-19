@@ -1,4 +1,5 @@
 import type {
+  BrandGroup,
   BuiltItem,
   ProductPage,
   ExperienceEntry,
@@ -93,18 +94,22 @@ export const shortcuts = {
 export const clients = {
   title: 'Brands I’ve worked with',
   body: 'I started as a developer in 2008 and spent my early career building for consumer brands people use every day. Since then I’ve led teams at 1E and now TeamViewer.',
-  names: [
-    'TeamViewer',
-    '1E',
-    'Gatwick Airport',
-    'Tesco',
-    'Waitrose',
-    'Virgin Holidays',
-    'NHS',
-    'Mitsubishi Motors',
-    'Peroni',
-    'AKQA',
-  ],
+  groups: [
+    { id: 'employers', label: 'Where I’ve worked', names: ['TeamViewer', '1E', 'AKQA'] },
+    {
+      id: 'brands',
+      label: 'Brands I’ve built for',
+      names: [
+        'Gatwick Airport',
+        'Tesco',
+        'Waitrose',
+        'Virgin Holidays',
+        'NHS',
+        'Mitsubishi Motors',
+        'Peroni',
+      ],
+    },
+  ] satisfies BrandGroup[],
 };
 
 export const interests = {
