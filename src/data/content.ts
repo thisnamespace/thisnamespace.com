@@ -25,8 +25,8 @@ export const profile: Profile = {
   linkedin: 'https://www.linkedin.com/in/michael-day-0b194246',
   github: 'https://github.com/thisnamespace',
   siteUrl: 'https://thisnamespace.com',
-  headline: 'Fast, clear products. AI adopted on purpose.',
-  lead: 'I lead software teams, and I care most about the front end: great user experiences and performance, on web and mobile. Lately I’m just as absorbed by how AI should fit into the way teams design, build and ship.',
+  headline: 'AI adopted on purpose. Then measured.',
+  lead: 'I lead software teams, and I care most about how they adopt AI: coding agents, skills and the orchestration between them, and whether any of it paid off. I started on the backend, spent most of my career on the front end, and now care as much about what runs on the server as what people see.',
 };
 
 export const loopIntro = {
@@ -111,6 +111,21 @@ export const interests = {
   title: 'What I care about',
   items: [
     {
+      id: 'ai',
+      title: 'AI, used on purpose',
+      body: 'I’m fascinated by how AI changes the way software gets built: coding tools, agents, skills and the orchestration between them. Smart use matters more to me than more use. An agent should act only with the access it was given, and I want to know whether it paid off.',
+    },
+    {
+      id: 'teams',
+      title: 'Teams that enjoy the work',
+      body: 'Good teams come from mentoring, clear expectations and room to grow, wherever they sit. I’ve led teams spread across countries and time zones, and I’d take a good team with average tools over the reverse.',
+    },
+    {
+      id: 'platforms',
+      title: 'Simple, cohesive platforms',
+      body: 'I’ve seen software go from on-premise installs to SaaS shipped continuously. I have a soft spot for one well-built platform over a sprawl of small services, with the logic on the server and a light client in front of it.',
+    },
+    {
       id: 'experience',
       title: 'Great user experiences',
       body: 'To the person using it, the interface is the product. I care about the details people only notice when they’re wrong: focus order, contrast, spacing.',
@@ -121,36 +136,26 @@ export const interests = {
       body: 'People feel a fast product before they notice anything else about it. I treat speed as a requirement from the start.',
     },
     {
-      id: 'ai',
-      title: 'AI, used on purpose',
-      body: 'I’m fascinated by how AI changes the way software gets built: coding tools, agents, skills and the orchestration between them. Smart use matters more to me than more use, and I want to know whether it paid off.',
-    },
-    {
       id: 'design-in-code',
       title: 'Design and engineering in one medium',
       body: 'I like it when designers work in code and hand over something that already runs. The handover stops being a translation step, and the details survive.',
-    },
-    {
-      id: 'platforms',
-      title: 'Simple, cohesive platforms',
-      body: 'I’ve seen software go from on-premise installs to SaaS shipped continuously, and I have a soft spot for one well-built platform over a sprawl of small services.',
-    },
-    {
-      id: 'teams',
-      title: 'Teams that enjoy the work',
-      body: 'Good teams come from mentoring, clear expectations and room to grow. I’d take a good team with average tools over the reverse.',
     },
   ] satisfies Interest[],
 };
 
 export const journey = {
   title: 'The route here',
-  body: 'I’ve worked on web and mobile throughout. The tools changed along the way, and so did the kind of product.',
+  body: 'I started on the backend, then worked on web and mobile front ends for most of my career. The tools changed along the way, and so did the kind of product.',
   paths: [
     {
       id: 'technology',
       label: 'The technology',
       steps: [
+        {
+          id: 'dotnet',
+          name: 'C#',
+          note: 'Where I started: full-stack .NET web applications, database to page.',
+        },
         { id: 'j2me', name: 'J2ME', note: 'Apps for feature phones, back in the day.' },
         {
           id: 'phonegap',
@@ -159,6 +164,11 @@ export const journey = {
         },
         { id: 'angular', name: 'Angular', note: 'Some early Angular for web applications.' },
         { id: 'react', name: 'React', note: 'Swiftly onto React, and I’ve stayed.' },
+        {
+          id: 'graphql',
+          name: 'GraphQL',
+          note: 'Back to the server: logic moves out of the browser, with Postgres and Redis behind it.',
+        },
       ],
     },
     {
@@ -194,30 +204,14 @@ export const built = {
   title: 'Things I’ve built',
   items: [
     {
-      id: 'scrollobserver',
-      name: 'ScrollObserver',
-      page: '/scrollobserver',
-      body: 'A small React component and hook that load the next page of a list, or run a function when part of the page scrolls into view. I first published it in 2019 and brought it up to date in November 2026: it’s tested against React 16 to 19 on every push and ships its own TypeScript types. Open source under the MIT licence.',
+      id: 'factory',
+      name: 'Factory',
+      page: '/factory',
+      body: 'A set of written rules that lets coding agents take work from a GitHub issue to a pull request, and leaves the merge to me. A manager agent sizes each piece of work and hands the building and the checking to separate agents, and a script checks every change before it’s pushed. By 4 December 2026 it had made four changes, each in a session I watched.',
       links: [
         {
-          label: 'ScrollObserver on npm',
-          href: 'https://www.npmjs.com/package/@thisnamespace/scrollobserver',
-        },
-        {
-          label: 'ScrollObserver on GitHub',
-          href: 'https://github.com/thisnamespace/ScrollObserver',
-        },
-      ],
-    },
-    {
-      id: 'humanise',
-      name: 'Humanise',
-      page: '/humanise',
-      body: 'A skill that gets AI agents to write plainly and specifically, the way a person would. I use it on this site’s own copy and on its commit messages.',
-      links: [
-        {
-          label: 'Humanise on GitHub',
-          href: 'https://github.com/thisnamespace/Humanise',
+          label: 'Factory on GitHub',
+          href: 'https://github.com/thisnamespace/factory',
         },
       ],
     },
@@ -242,14 +236,30 @@ export const built = {
       ],
     },
     {
-      id: 'factory',
-      name: 'Factory',
-      page: '/factory',
-      body: 'A set of written rules that lets coding agents take work from a GitHub issue to a pull request, and leaves the merge to me. A manager agent sizes each piece of work and hands the building and the checking to separate agents, and a script checks every change before it’s pushed. By 4 December 2026 it had made four changes, each in a session I watched.',
+      id: 'humanise',
+      name: 'Humanise',
+      page: '/humanise',
+      body: 'A skill that gets AI agents to write plainly and specifically, the way a person would. I use it on this site’s own copy and on its commit messages.',
       links: [
         {
-          label: 'Factory on GitHub',
-          href: 'https://github.com/thisnamespace/factory',
+          label: 'Humanise on GitHub',
+          href: 'https://github.com/thisnamespace/Humanise',
+        },
+      ],
+    },
+    {
+      id: 'scrollobserver',
+      name: 'ScrollObserver',
+      page: '/scrollobserver',
+      body: 'A small React component and hook that load the next page of a list, or run a function when part of the page scrolls into view. I first published it in 2019 and brought it up to date in November 2026: it’s tested against React 16 to 19 on every push and ships its own TypeScript types. Open source under the MIT licence.',
+      links: [
+        {
+          label: 'ScrollObserver on npm',
+          href: 'https://www.npmjs.com/package/@thisnamespace/scrollobserver',
+        },
+        {
+          label: 'ScrollObserver on GitHub',
+          href: 'https://github.com/thisnamespace/ScrollObserver',
         },
       ],
     },
@@ -687,10 +697,10 @@ export const factoryPage: ProductPage = {
 
 /** Every project page, in the order the projects are listed on the home page. */
 export const productPages: ProductPage[] = [
-  scrollObserverPage,
-  humanisePage,
-  retroLedgerPage,
   factoryPage,
+  retroLedgerPage,
+  humanisePage,
+  scrollObserverPage,
 ];
 
 /** The name a project page is built and served under: its path without the slash. */
@@ -784,7 +794,7 @@ export const experience: ExperienceEntry[] = [
     company: 'Virtuacon',
     title: 'Web Developer',
     period: 'Oct 2008 to Dec 2009',
-    note: 'Websites and web applications, from design through to release.',
+    note: 'Full-stack C# and .NET web applications, including a freight platform that matched lorries running empty on the return leg with people who needed goods moved.',
   },
 ];
 
