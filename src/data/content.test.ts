@@ -96,9 +96,9 @@ describe('site content', () => {
       away,
     });
 
-    // Decided on 27 Nov 2026: no team sizes and no technology stack names.
+    // Decided on 27 Nov 2026: no team sizes. Changed on 19 Dec 2026: common tool names are fine,
+    // but nothing about how an employer's systems are set up (scale, versions, wiring, security).
     expect(everything).not.toMatch(/\b30 people\b/i);
-    expect(everything).not.toMatch(/postgres|redis/i);
   });
 
   it('uses a contact address on the site domain', () => {

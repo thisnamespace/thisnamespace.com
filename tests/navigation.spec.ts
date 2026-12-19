@@ -55,7 +55,7 @@ test.describe('Navigation', () => {
     await page.goto('/work/ai-adoption');
 
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Fast, clear products.');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('AI adopted on purpose.');
   });
 
   test('an unknown address shows the not-found page', async ({ page }) => {
@@ -147,9 +147,10 @@ test.describe('The route here', () => {
     await page.goto('/');
 
     const steps = page.getByTestId('path-technology').getByRole('listitem');
-    await expect(steps).toHaveCount(4);
-    await expect(steps.first()).toContainText('J2ME');
-    await expect(steps.last()).toContainText('React');
+    await expect(steps).toHaveCount(6);
+    await expect(steps.first()).toContainText('C#');
+    await expect(steps.nth(4)).toContainText('React');
+    await expect(steps.last()).toContainText('GraphQL');
   });
 
   test('shows the product path from brand work to one platform', async ({ page }) => {
