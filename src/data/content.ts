@@ -410,7 +410,7 @@ export const retroLedgerPage: ProductPage = {
       items: [
         {
           id: 'skill',
-          text: 'Install the skill in your coding agent. Its README has the steps.',
+          text: 'Install the skill in your coding agent. It also installs as a plugin in Claude Code and in the Claude desktop app, where it runs in Cowork and Claude Code but not in Chat. Its README has the steps.',
           links: [{ label: 'Install the skill', href: `${RETRO_LEDGER.skill}#install` }],
         },
         {
