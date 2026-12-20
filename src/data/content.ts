@@ -533,7 +533,7 @@ export const inglenookPage: ProductPage = {
     {
       id: 'in-why',
       title: 'Why I built it',
-      body: 'An assistant that can act for a family is only as trustworthy as the permissions around it. I built the permission model first and the features inside it: what each source may do, what each AI may see, which actions need a tap, and a record of everything that left the device.',
+      body: 'A friend mentioned an app they were using. When I looked into it, what it did with their data scared me, given the level of access it had. So I built Inglenook with the permission model first and the features inside it: what each source may do, what each AI may see, which actions need a tap, and a record of everything that left the device.',
     },
     {
       id: 'in-how',
