@@ -26,7 +26,7 @@ const Home = () => {
   return (
     <>
       <Hero />
-      <Clients title={clients.title} body={clients.body} names={clients.names} />
+      <Clients title={clients.title} body={clients.body} groups={clients.groups} />
       <Interests title={interests.title} items={interests.items} />
       <PageSpeed
         title={pageSpeed.title}

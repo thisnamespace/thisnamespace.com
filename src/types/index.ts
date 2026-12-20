@@ -83,6 +83,13 @@ export interface PlaceGroup {
   names: string[];
 }
 
+/** A labelled group of company and brand names. */
+export interface BrandGroup {
+  id: string;
+  label: string;
+  names: string[];
+}
+
 /** Optional portrait for the "away from work" section. */
 export interface Photo {
   src: string;

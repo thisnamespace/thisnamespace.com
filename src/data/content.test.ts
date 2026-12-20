@@ -24,7 +24,8 @@ describe('site content', () => {
     expect(isUnique(ids(experience))).toBe(true);
     expect(isUnique(ids(journey.paths))).toBe(true);
     journey.paths.forEach((path) => expect(isUnique(ids(path.steps))).toBe(true));
-    expect(isUnique(clients.names)).toBe(true);
+    expect(isUnique(ids(clients.groups))).toBe(true);
+    expect(isUnique(clients.groups.flatMap((group) => group.names))).toBe(true);
     expect(isUnique(ids(built.items))).toBe(true);
     expect(isUnique(ids(away.places))).toBe(true);
     expect(isUnique(away.places.flatMap((group) => group.names))).toBe(true);

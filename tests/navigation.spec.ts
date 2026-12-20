@@ -165,13 +165,21 @@ test.describe('The route here', () => {
 });
 
 test.describe('Brands', () => {
-  test('lists the brands worked with, including current and past employers', async ({ page }) => {
+  test('lists employers and brands in two labelled groups', async ({ page }) => {
     await page.goto('/');
 
-    const brands = page.getByTestId('brand-list').getByRole('listitem');
-    await expect(brands).toHaveCount(10);
-    for (const name of ['TeamViewer', '1E', 'Tesco', 'NHS']) {
-      await expect(page.getByTestId('brand-list')).toContainText(name);
+    await expect(page.getByTestId('brand-list').getByRole('listitem')).toHaveCount(10);
+
+    const employers = page.getByRole('list', { name: 'Where I’ve worked' });
+    await expect(employers.getByRole('listitem')).toHaveCount(3);
+    for (const name of ['TeamViewer', '1E', 'AKQA']) {
+      await expect(employers).toContainText(name);
+    }
+
+    const brands = page.getByRole('list', { name: 'Brands I’ve built for' });
+    await expect(brands.getByRole('listitem')).toHaveCount(7);
+    for (const name of ['Tesco', 'NHS']) {
+      await expect(brands).toContainText(name);
     }
   });
 });
