@@ -473,7 +473,7 @@ export const humanisePage: ProductPage = {
     {
       id: 'hu-team',
       title: 'What it does in a team',
-      body: 'Not every agent loads skills, so the repository also carries a short version of the rules in an AGENTS.md file, for agents that read that and nothing else. The same file is in four of my repositories. The standard then applies to every commit message and pull request description, whoever or whatever wrote it.',
+      body: 'Not every agent loads skills, so the repository also carries a short version of the rules in an AGENTS.md file, for agents that read that and nothing else. Seven of my public repositories carry the same rules in their AGENTS.md. The standard then applies to every commit message and pull request description, whoever or whatever wrote it.',
       links: [{ label: 'The short version, AGENTS.md', href: `${HUMANISE}/blob/main/AGENTS.md` }],
     },
     {
@@ -564,7 +564,7 @@ export const scrollObserverPage: ProductPage = {
         },
         {
           id: 'publish',
-          text: 'Versions 0.1.0 and 0.2.0 went to npm from a workflow that holds no npm token. npm checks that the run came from this repository.',
+          text: 'Versions 0.1.0 and 0.2.0 went to npm from a workflow that holds no npm token. npm checks that the run came from this repository, and shows a provenance statement for 0.2.0 that links it to the run that built it.',
         },
         {
           id: 'compatible',
