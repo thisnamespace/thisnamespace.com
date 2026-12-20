@@ -212,7 +212,7 @@ export const built = {
       id: 'factory',
       name: 'Factory',
       page: '/factory',
-      body: 'A set of written rules that lets coding agents take work from a GitHub issue to a pull request, and leaves the merge to me. A manager agent sizes each piece of work and hands the building and the checking to separate agents, and a script checks every change before it’s pushed. By 20 December 2026 it had opened 13 pull requests across four repositories, and I had merged all 13.',
+      body: 'A set of written rules that lets coding agents take work from a GitHub issue to a pull request, and leaves the merge to me. A manager agent sizes each piece of work and hands the building and the checking to separate agents, and a script checks every change before it’s pushed. As of 20 December 2026, it had opened 13 pull requests across four repositories, and I had merged all 13.',
       links: [
         {
           label: 'Factory on GitHub',
@@ -336,6 +336,33 @@ export const retroLedgerPage: ProductPage = {
         {
           id: 'untestable',
           text: 'Untestable: the problem never appeared in the 30 days before the change, so there is nothing to compare.',
+        },
+      ],
+    },
+    {
+      id: 'rl-results',
+      title: 'What it found in my own repositories',
+      body: 'The first two changes it recorded came due on 17 December 2026 and were scored on 20 December. Both helped, and I kept both. Neither comparison has a control group, so other changes in the same weeks may account for some of the drop.',
+      items: [
+        {
+          id: 'result-site',
+          text: 'This site: a rule that facts about my career come only from what I have written. Commits correcting the site’s copy fell from 6 of 43 in the 30 days before the rule to 0 of 22 after it.',
+          links: [
+            {
+              label: 'This site’s ledger',
+              href: 'https://github.com/thisnamespace/thisnamespace.com/blob/main/.retro/ledger.json',
+            },
+          ],
+        },
+        {
+          id: 'result-extension',
+          text: 'The VS Code extension: a rule to run both of its test suites before each commit. Commits fixing a test straight after fell from 2 of 27 to 0 of 16. The counts are small, so it rated its confidence low.',
+          links: [
+            {
+              label: 'The extension’s ledger',
+              href: `${RETRO_LEDGER.extension}/blob/main/.retro/ledger.json`,
+            },
+          ],
         },
       ],
     },

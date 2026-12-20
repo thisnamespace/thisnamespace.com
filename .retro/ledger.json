@@ -22,6 +22,40 @@
         "unit": "commits"
       },
       "reviewAfter": "2026-12-17",
+      "checks": [
+        {
+          "date": "2026-12-20",
+          "after": {
+            "count": 0,
+            "total": 22,
+            "unit": "commits"
+          },
+          "verdict": "helped",
+          "confidence": "medium",
+          "why": "6 of 43 commits before (14%), 0 of 22 after (0%)."
+        }
+      ],
+      "status": "kept",
+      "resolved": {
+        "date": "2026-12-20",
+        "reason": "The owner kept it after the 20 Dec check: commits correcting site copy fell from 6 of 43 to 0 of 21"
+      }
+    },
+    {
+      "id": "R-002",
+      "added": "2026-12-20T00:36:40.453Z",
+      "friction": "Project pages kept counts after the work moved on: the Factory page said four runs and no schedule for two weeks after both had changed",
+      "change": {
+        "file": "src/data/content.test.ts",
+        "summary": "A unit test fails when a claim marked As of or Counted on a date is more than 30 days old",
+        "anchor": "  it('has no measured claim older than 30 days', () => {",
+        "kind": "check"
+      },
+      "signal": {
+        "type": "manual"
+      },
+      "baseline": null,
+      "reviewAfter": "2027-01-03",
       "checks": [],
       "status": "active"
     }

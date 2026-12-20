@@ -102,6 +102,21 @@ describe('site content', () => {
     expect(everything).not.toMatch(/\b30 people\b/i);
   });
 
+  it('has no measured claim older than 30 days', () => {
+    // A claim marked "As of" or "Counted on" a date is a number that goes stale. The Factory
+    // page kept an old count for two weeks after it changed (Retro Ledger R-002), so a claim
+    // past 30 days fails here until it is counted again and its date moved.
+    const everything = JSON.stringify({ built, productPages, interests, journey, clients });
+    const months =
+      'January|February|March|April|May|June|July|August|September|October|November|December';
+    const dated = new RegExp(`(?:As of|Counted on) (\\d{1,2}) (${months}) (\\d{4})`, 'g');
+    const stale = [...everything.matchAll(dated)].filter(([, day, month, year]) => {
+      const days = (Date.now() - new Date(`${day} ${month} ${year} UTC`).getTime()) / 86_400_000;
+      return days > 30;
+    });
+    expect(stale.map(([claim]) => claim)).toEqual([]);
+  });
+
   it('uses a contact address on the site domain', () => {
     expect(profile.email).toMatch(/@thisnamespace\.com$/);
   });
