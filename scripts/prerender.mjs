@@ -27,7 +27,7 @@ if (!template.includes(EMPTY_ROOT)) {
 
 // Put the stylesheet in the page itself. It is about 5 kB compressed, and inlining it
 // saves the round trip that would otherwise hold up the first paint.
-const stylesheetTag = template.match(/<link rel="stylesheet"[^>]*href="([^"]+\.css)"[^>]*>/);
+const stylesheetTag = /<link rel="stylesheet"[^>]*href="([^"]+\.css)"[^>]*>/.exec(template);
 if (!stylesheetTag) {
   throw new Error('Could not find the stylesheet link in index.html.');
 }
@@ -40,8 +40,8 @@ const preloads = preloadFonts
 
 // The template's title, description and address are the home page's.
 const SITE = 'https://thisnamespace.com/';
-const homeTitle = template.match(/<title>(.*?)<\/title>/s)[1];
-const homeDescription = template.match(/<meta name="description" content="([^"]*)"/)[1];
+const homeTitle = /<title>(.*?)<\/title>/s.exec(template)[1];
+const homeDescription = /<meta name="description" content="([^"]*)"/.exec(template)[1];
 const attribute = (text) =>
   text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 
