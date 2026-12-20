@@ -79,6 +79,15 @@ describe('site content', () => {
     });
   });
 
+  it('links work done for an employer to where the employer published it', () => {
+    // Decided on 20 Dec 2026: work done for an employer goes on the site only as something
+    // that employer has published, with a link to the public source.
+    expect(experience.find((entry) => entry.id === 'teamviewer')?.link).toBeDefined();
+    experience.forEach((entry) => {
+      if (entry.link) expect(entry.link.href).toMatch(/^https:\/\//);
+    });
+  });
+
   it('gives every interest a title and a body', () => {
     interests.items.forEach((item) => {
       expect(item.title).not.toBe('');
