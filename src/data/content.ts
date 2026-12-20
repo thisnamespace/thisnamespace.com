@@ -37,7 +37,7 @@ export const profile: Profile = {
   github: 'https://github.com/thisnamespace',
   siteUrl: 'https://thisnamespace.com',
   headline: `Engineering leader. ${yearsSince(CAREER_START)} years building software.`,
-  lead: 'I lead software teams, and I care most about how they adopt AI: coding agents, skills and the orchestration between them, and whether any of it paid off. I started on the backend, spent most of my career on the front end, and now care as much about what runs on the server as what people see.',
+  lead: 'I lead software teams, and I care most about how they use AI: coding agents, skills and the orchestration between them, and whether it helps. I started on the backend, spent most of my career on the front end, and now care as much about what runs on the server as what people see.',
 };
 
 export const loopIntro = {
@@ -127,8 +127,8 @@ export const interests = {
   items: [
     {
       id: 'ai',
-      title: 'AI, used on purpose',
-      body: 'I’m fascinated by how AI changes the way software gets built: coding tools, agents, skills and the orchestration between them. Smart use matters more to me than more use. An agent should act only with the access it was given, and I want to know whether it paid off.',
+      title: 'Using AI well',
+      body: 'I’m fascinated by how AI changes the way software gets built: coding tools, agents, skills and the orchestration between them. Smart use matters more to me than more use. An agent should act only with the access it was given, and I want to know whether it helped.',
     },
     {
       id: 'teams',
