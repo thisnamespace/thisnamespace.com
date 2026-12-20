@@ -212,7 +212,7 @@ export const built = {
       id: 'factory',
       name: 'Factory',
       page: '/factory',
-      body: 'A set of written rules that lets coding agents take work from a GitHub issue to a pull request, and leaves the merge to me. A manager agent sizes each piece of work and hands the building and the checking to separate agents, and a script checks every change before it’s pushed. By 4 December 2026 it had made four changes, each in a session I watched.',
+      body: 'A set of written rules that lets coding agents take work from a GitHub issue to a pull request, and leaves the merge to me. A manager agent sizes each piece of work and hands the building and the checking to separate agents, and a script checks every change before it’s pushed. By 20 December 2026 it had opened 13 pull requests across four repositories, and I had merged all 13.',
       links: [
         {
           label: 'Factory on GitHub',
@@ -611,7 +611,7 @@ export const factoryPage: ProductPage = {
         },
         {
           id: 'ready',
-          text: 'An agent may write a spec, but a run only takes an issue I opened and labelled as ready.',
+          text: 'An agent may write a spec, and a weekly scout proposes work it finds, but a run only builds an issue I have labelled as ready.',
         },
         {
           id: 'size',
@@ -628,6 +628,10 @@ export const factoryPage: ProductPage = {
         {
           id: 'record',
           text: 'The pull request ends with a record: each command run and its result, what was not checked, and each decision the agent made by itself. Then I review and merge.',
+        },
+        {
+          id: 'schedule',
+          text: 'Runs start on a schedule, overnight at weekends, as well as in sessions I watch. By 9 December 2026 the agent had its own GitHub account, so its pull requests and comments show as its own, not mine.',
         },
       ],
       links: [{ label: 'The steps, in FACTORY.md', href: `${FACTORY}/blob/main/FACTORY.md` }],
@@ -680,11 +684,11 @@ export const factoryPage: ProductPage = {
       items: [
         {
           id: 'account',
-          text: 'The agent works as my GitHub account, so GitHub can’t tell its actions from mine. Until it has its own account I run it only in sessions I’m watching, and nothing runs on a schedule.',
+          text: 'The agent’s account has write access, so GitHub would let it merge. Only its rules stop it. All 13 merges so far were mine, but the rulesets don’t yet require my approval before a merge.',
         },
         {
           id: 'runs',
-          text: 'All four runs so far were on one repository, and none was a large piece of work.',
+          text: 'Most of the work has been small: 8 of the 13 pull requests changed fewer than 100 lines. Counted on 20 December 2026 from the pull requests labelled factory.',
         },
       ],
     },
