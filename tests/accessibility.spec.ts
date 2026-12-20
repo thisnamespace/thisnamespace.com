@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 // axe-core's rules for WCAG 2.0, 2.1 and 2.2 at levels A and AA, plus its best-practice rules.
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
-const PROJECT_PAGES = ['/factory', '/retro-ledger', '/humanise', '/scrollobserver'];
+const PROJECT_PAGES = ['/factory', '/retro-ledger', '/inglenook', '/humanise', '/scrollobserver'];
 
 type Rgb = [number, number, number];
 
@@ -24,6 +24,7 @@ const contrast = (a: Rgb, b: Rgb): number => {
 const PAGES = [
   { name: 'home page', path: '/' },
   { name: 'Retro Ledger page', path: '/retro-ledger' },
+  { name: 'Inglenook page', path: '/inglenook' },
   { name: 'Humanise page', path: '/humanise' },
   { name: 'ScrollObserver page', path: '/scrollobserver' },
   { name: 'Factory page', path: '/factory' },

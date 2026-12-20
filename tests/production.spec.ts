@@ -39,6 +39,7 @@ function headerRules(text: string) {
 /** Each project's page: its name under "Things I’ve built", and its address. */
 const PROJECT_PAGES = [
   { name: 'ScrollObserver', path: '/scrollobserver' },
+  { name: 'Inglenook', path: '/inglenook' },
   { name: 'Humanise', path: '/humanise' },
   { name: 'Retro Ledger', path: '/retro-ledger' },
   { name: 'Factory', path: '/factory' },
