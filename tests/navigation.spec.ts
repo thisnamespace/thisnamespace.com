@@ -3,6 +3,7 @@ import { test, expect, type Page } from '@playwright/test';
 /** Each project's page: its name under "Things I’ve built", and its address. */
 const PROJECT_PAGES = [
   { name: 'ScrollObserver', path: '/scrollobserver' },
+  { name: 'Inglenook', path: '/inglenook' },
   { name: 'Humanise', path: '/humanise' },
   { name: 'Retro Ledger', path: '/retro-ledger' },
   { name: 'Factory', path: '/factory' },
@@ -360,7 +361,7 @@ test.describe('Things I have built', () => {
     await page.goto('/');
 
     const list = page.getByTestId('built-list');
-    await expect(list.getByRole('listitem')).toHaveCount(4);
+    await expect(list.getByRole('listitem')).toHaveCount(5);
     await expect(list.getByRole('link', { name: 'ScrollObserver on npm' })).toHaveAttribute(
       'href',
       'https://www.npmjs.com/package/@thisnamespace/scrollobserver'

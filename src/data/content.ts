@@ -241,6 +241,13 @@ export const built = {
       ],
     },
     {
+      id: 'inglenook',
+      name: 'Inglenook',
+      page: '/inglenook',
+      body: 'A family assistant for iPhone, iPad and Mac that brings together calendars, reminders and the AI you choose. Every source starts switched off, one network guard decides what may leave the device, and the AI only proposes changes for you to approve. On a Mac it is also an MCP server for Claude Desktop. Open source under the MIT licence.',
+      links: [{ label: 'Inglenook on GitHub', href: 'https://github.com/thisnamespace/inglenook' }],
+    },
+    {
       id: 'humanise',
       name: 'Humanise',
       page: '/humanise',
@@ -512,6 +519,109 @@ export const humanisePage: ProductPage = {
   ],
 };
 
+const INGLENOOK = 'https://github.com/thisnamespace/inglenook';
+
+/** The page at /inglenook. */
+export const inglenookPage: ProductPage = {
+  path: '/inglenook',
+  title: 'Inglenook',
+  metaTitle: 'Inglenook: a family assistant that keeps your data on the device | Michael Day',
+  description:
+    'Inglenook is a family assistant for iPhone, iPad and Mac. Every data source starts switched off, one network guard decides what may leave the device, and the AI can only propose changes for you to approve. There is no Inglenook server.',
+  lead: 'A family assistant for iPhone, iPad and Mac that brings together your calendars, reminders and the AI you choose. Every source starts switched off, the AI proposes and you approve, and there is no Inglenook server.',
+  sections: [
+    {
+      id: 'in-why',
+      title: 'Why I built it',
+      body: 'An assistant that can act for a family is only as trustworthy as the permissions around it. I built the permission model first and the features inside it: what each source may do, what each AI may see, which actions need a tap, and a record of everything that left the device.',
+    },
+    {
+      id: 'in-how',
+      title: 'How it works',
+      items: [
+        {
+          id: 'sources',
+          text: 'Every source starts switched off. For each one you choose what Inglenook may do (off, read only, or read and write) and, separately, what a cloud AI may see (nothing, titles and times, or everything).',
+        },
+        {
+          id: 'guard',
+          text: 'One network guard is the only way the app reaches the network. A host is allowed only while a switched-on source or the chosen AI declares it, and a test checks that a fresh install allows no host at all.',
+        },
+        {
+          id: 'brain',
+          text: 'You pick the AI: Apple’s on-device model by default, Apple’s Private Cloud Compute, Claude, ChatGPT or Gemini with your own key, or Ollama on your home network.',
+        },
+        {
+          id: 'approve',
+          text: 'The AI proposes changes and you choose, for each kind, whether it asks each time, acts and tells you with Undo, or never acts. Deletes, anything from an email and requests from AI apps on a Mac always wait for your tap.',
+        },
+        {
+          id: 'leaves',
+          text: 'A message, email or invite waits under “Waiting for you”, marked as leaving the device, and nothing goes until you tap Send in iOS’s own sheet. Every send to a cloud AI is listed in a Sent log, without its contents.',
+        },
+        {
+          id: 'vault',
+          text: 'What it keeps sits in a vault sealed with AES-256-GCM. The key is in the Keychain, opens only after Face ID, Touch ID or the passcode, stays on this device and is never backed up. Calendar and reminder data are read live and never copied in.',
+        },
+      ],
+    },
+    {
+      id: 'in-mcp',
+      title: 'A connector for Claude Desktop',
+      body: 'On a Mac, Inglenook can be an MCP server, so Claude Desktop can use it on your normal plan. It is off until you switch it on. The helper Claude starts holds no data and opens no network connection: it passes messages through a socket only you can read, and answers that Inglenook isn’t available while the app is closed or locked. Claude gets five tools (events, clashes, reminders, memory, and proposing an action), each read is listed in the Sent log, and every proposal waits for you.',
+      links: [
+        {
+          label: 'Set up the connector',
+          href: `${INGLENOOK}#use-inglenook-from-claude-desktop-mac`,
+        },
+      ],
+    },
+    {
+      id: 'in-signin',
+      title: 'Sign-in, built but not switched on',
+      body: 'Gmail reading is built and waits on a Google Cloud project. Sign-in uses PKCE in Apple’s sign-in sheet, the refresh token goes into the vault, and signing out asks Google to revoke it. Mail is read live and held in memory, no mail goes to any cloud AI, and Inglenook has no way to send email: a test checks that none is built.',
+    },
+    {
+      id: 'in-team',
+      title: 'What it does in a team',
+      body: 'The same questions apply to any product that lets AI act for people: what each connection may read and do, what may leave and to where, which actions need a person, and what record is kept. Inglenook answers each one in code with a test behind it, which is the checklist I’d use reviewing an agent feature.',
+    },
+    {
+      id: 'in-privacy',
+      title: 'What it reads, writes and sends',
+      items: [
+        {
+          id: 'reads',
+          text: 'It reads only the sources you switch on, live from the device, such as calendars and reminders.',
+        },
+        {
+          id: 'writes',
+          text: 'It writes the changes you confirm, and keeps its settings, memory and Sent log in the encrypted vault on the device.',
+        },
+        {
+          id: 'sends',
+          text: 'On a fresh install it sends nothing. After that, only to the AI you chose, with your key, and only the sources you share with it. There is no Inglenook server.',
+        },
+      ],
+      links: [
+        { label: 'Every source, in full', href: `${INGLENOOK}#what-it-reads-writes-and-sends` },
+      ],
+    },
+    {
+      id: 'in-checked',
+      title: 'How it’s built and checked',
+      body: 'Agents wrote the code on branches, and I reviewed and merged it through pull requests. Counted on 20 December 2026: 93 pull requests merged, and 945 tests that run in CI on every change. Apple’s accessibility audit runs on every tab. It first ran on a real iPhone 17 Pro on 8 December 2026. It isn’t on TestFlight or the App Store yet, so for now you build it from source with Xcode 27.',
+      links: [
+        { label: 'Inglenook on GitHub', href: INGLENOOK },
+        {
+          label: 'How the privacy claims are checked',
+          href: `${INGLENOOK}#how-the-privacy-claims-are-checked`,
+        },
+      ],
+    },
+  ],
+};
+
 const SCROLLOBSERVER = {
   repo: 'https://github.com/thisnamespace/ScrollObserver',
   npm: 'https://www.npmjs.com/package/@thisnamespace/scrollobserver',
@@ -735,6 +845,7 @@ export const factoryPage: ProductPage = {
 export const productPages: ProductPage[] = [
   factoryPage,
   retroLedgerPage,
+  inglenookPage,
   humanisePage,
   scrollObserverPage,
 ];
