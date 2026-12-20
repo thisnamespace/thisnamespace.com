@@ -139,7 +139,7 @@ test.describe('What I care about', () => {
     const items = page.getByTestId('interest-list').getByRole('listitem');
     await expect(items).toHaveCount(6);
     await expect(page.getByTestId('interest-list')).toContainText('Great user experiences');
-    await expect(page.getByTestId('interest-list')).toContainText('AI, used on purpose');
+    await expect(page.getByTestId('interest-list')).toContainText('Using AI well');
   });
 });
 
