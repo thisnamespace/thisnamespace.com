@@ -24,7 +24,17 @@ const ExperienceTimeline = ({ entries, linkedinUrl }: ExperienceTimelineProps) =
               <h3>
                 {entry.title}, {entry.company}
               </h3>
-              <p>{entry.note}</p>
+              <p>
+                {entry.note}
+                {entry.link && (
+                  <>
+                    {' '}
+                    <a href={entry.link.href} target="_blank" rel="noopener noreferrer">
+                      {entry.link.label}
+                    </a>
+                  </>
+                )}
+              </p>
             </div>
           </li>
         ))}

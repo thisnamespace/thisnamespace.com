@@ -4,7 +4,7 @@ Prose for people, including site copy in `src/data/content.ts`, commit messages 
 
 ## Facts about Michael
 
-Facts about Michael's career (employers, which employer a piece of work was done at, role scope, dates) come only from what he has written. Ask instead of inferring them. Team sizes and employer specifics stay off the site.
+Facts about Michael's career (employers, which employer a piece of work was done at, role scope, dates) come only from what he has written. Ask instead of inferring them. Team sizes stay off the site. Work done for an employer appears only as something that employer has published, such as its release notes, with a link to where it did; nothing about how its systems are set up, and no internal figures.
 
 ## Commits
 

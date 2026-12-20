@@ -892,7 +892,11 @@ export const experience: ExperienceEntry[] = [
     company: 'TeamViewer',
     title: 'Team Manager, Software Development',
     period: 'Jan 2025 to now',
-    note: '1E became part of TeamViewer in 2025. Leading software development teams.',
+    note: '1E became part of TeamViewer in 2025. I led the Unified UI, Ask Tia and AI Management in TeamViewer ONE Enterprise Platform 26.13, released in December 2026.',
+    link: {
+      label: '26.13 release notes',
+      href: 'https://docs.1e.com/en/Content/home/release-notes/dex/2026/26-13-release-notes.htm',
+    },
   },
   {
     id: '1e-head',

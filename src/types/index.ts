@@ -104,4 +104,6 @@ export interface ExperienceEntry {
   title: string;
   period: string;
   note: string;
+  /** Where the employer published the work in `note`. */
+  link?: ProductLink;
 }
