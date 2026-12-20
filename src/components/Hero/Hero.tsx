@@ -6,9 +6,7 @@ const Hero = () => (
   <section className="hero" aria-labelledby="hero-heading">
     <div className="wrap hero__grid">
       <div>
-        <p className="hero__name">
-          {profile.name}, {profile.role.toLowerCase()}
-        </p>
+        <p className="hero__name">{profile.name}</p>
         <LivingHeadline id="hero-heading" text={profile.headline} pointerArea=".hero" />
         <p className="hero__lead">{profile.lead}</p>
         <div className="hero__actions">

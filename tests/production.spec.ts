@@ -53,7 +53,7 @@ test.describe('Pre-built HTML', () => {
 
     expect(await response?.text()).toContain('data-page="home"');
     await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(
-      'AI adopted on purpose. Then measured.'
+      /^Engineering leader\. \d+ years building software\.$/
     );
     await expect(page.getByTestId('interest-list').getByRole('listitem')).toHaveCount(6);
     await expect(page.getByTestId('brand-list').getByRole('listitem')).toHaveCount(10);
