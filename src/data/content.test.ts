@@ -12,6 +12,7 @@ import {
   profile,
   retroLedgerPage,
   slugOf,
+  yearsSince,
 } from './content';
 
 const ids = (items: { id: string }[]) => items.map((item) => item.id);
@@ -86,6 +87,13 @@ describe('site content', () => {
     experience.forEach((entry) => {
       if (entry.link) expect(entry.link.href).toMatch(/^https:\/\//);
     });
+  });
+
+  it('counts whole years since a date', () => {
+    const start = new Date(2008, 9, 1);
+    expect(yearsSince(start, new Date(2026, 11, 20))).toBe(18);
+    expect(yearsSince(start, new Date(2026, 8, 30))).toBe(17);
+    expect(yearsSince(start, new Date(2026, 9, 1))).toBe(18);
   });
 
   it('gives every interest a title and a body', () => {

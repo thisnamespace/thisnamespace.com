@@ -56,7 +56,7 @@ test.describe('Navigation', () => {
     await page.goto('/work/ai-adoption');
 
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('AI adopted on purpose.');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Engineering leader.');
   });
 
   test('an unknown address shows the not-found page', async ({ page }) => {

@@ -19,6 +19,16 @@ import type {
  * Keep team sizes, technology stacks and employer-specific detail out of it.
  */
 
+/** My first job in software started in October 2008, at Virtuacon. */
+const CAREER_START = new Date(2008, 9, 1);
+
+/** Whole years from `start` to `now`. The page is built ahead of time, so the count moves on with each build. */
+export const yearsSince = (start: Date, now = new Date()) => {
+  const years = now.getFullYear() - start.getFullYear();
+  const anniversary = new Date(now.getFullYear(), start.getMonth(), start.getDate());
+  return now < anniversary ? years - 1 : years;
+};
+
 export const profile: Profile = {
   name: 'Michael Day',
   role: 'Engineering leader',
@@ -26,7 +36,7 @@ export const profile: Profile = {
   linkedin: 'https://www.linkedin.com/in/michael-day-0b194246',
   github: 'https://github.com/thisnamespace',
   siteUrl: 'https://thisnamespace.com',
-  headline: 'AI adopted on purpose. Then measured.',
+  headline: `Engineering leader. ${yearsSince(CAREER_START)} years building software.`,
   lead: 'I lead software teams, and I care most about how they adopt AI: coding agents, skills and the orchestration between them, and whether any of it paid off. I started on the backend, spent most of my career on the front end, and now care as much about what runs on the server as what people see.',
 };
 
@@ -858,7 +868,7 @@ export const away: { title: string; body: string; places: PlaceGroup[]; photo?: 
   body: 'I love to travel and I love rugby, and sometimes the two line up: I’ve been to every World Cup final South Africa has played in since 2011.',
   places: [
     { id: 'worked', label: 'Worked in', names: ['South Africa', 'United Kingdom', 'Australia'] },
-    { id: 'work-trips', label: 'Sent for work', names: ['Germany', 'Portugal', 'India'] },
+    { id: 'work-trips', label: 'Travelled for work', names: ['Germany', 'Portugal', 'India'] },
     {
       id: 'travelled',
       label: 'Travelled to',
