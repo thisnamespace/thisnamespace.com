@@ -275,10 +275,18 @@ dl {
 /* ---------- Header ---------- */
 
 .site-header {
+  /* The header takes the hero's green in both themes, so the two read as one band. */
+  --ink: var(--hero-text);
+  --ink-soft: var(--hero-soft);
+  --brand: var(--hero-text);
+  --accent: var(--panel-dot);
+  --line: rgb(255 255 255 / 14%);
+
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--paper);
+  background: var(--hero);
+  color: var(--ink);
   border-bottom: 1px solid var(--line);
 }
 
