@@ -4,11 +4,19 @@ Michael Day's site: one page about what he cares about in building software. It 
 
 ## Stack
 
-- Bun, React 19, TypeScript, Vite
+- Bun, TypeScript, Vite. Components are written against React's API: the dev server runs React 19, and the production build swaps in Preact (`vite.config.ts`)
 - One hand-written stylesheet, `src/styles/site.css`. No UI library.
-- Pages are built to plain HTML ahead of time, then React attaches in the browser
+- Pages are built to plain HTML ahead of time, then Preact attaches in the browser
 - Served by `serve`, hosted on Railway, with Cloudflare in front. The build also writes the files a static host reads, so Railway can serve `dist/` from its CDN with no server running (see _Hosting_ below)
 - Vitest for unit tests, Playwright with axe for browser and accessibility tests, Storybook for components
+
+## What the site reads, writes and sends
+
+| | |
+| --- | --- |
+| Reads | The visitor's own browser timings, for the "This page, measured on your device" panel. They stay in the browser |
+| Writes | Two settings in the visitor's browser storage: `themePreference` and `shortcutsEnabled`. No cookies |
+| Sends | Nothing of its own. The Content-Security-Policy in `scripts/prerender.mjs` allows Cloudflare Web Analytics (`static.cloudflareinsights.com`, `cloudflareinsights.com`), which counts page views when it is switched on for the domain in Cloudflare |
 
 ## Commands
 
